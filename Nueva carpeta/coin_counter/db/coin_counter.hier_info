@@ -1,0 +1,29 @@
+|coin_counter
+clk => saldo_reg[0].CLK
+clk => saldo_reg[1].CLK
+clk => saldo_reg[2].CLK
+clk => saldo_reg[3].CLK
+clk => saldo_reg[4].CLK
+clk => saldo_reg[5].CLK
+clk => saldo_reg[6].CLK
+clk => saldo_reg[7].CLK
+reset => saldo_reg[0].ACLR
+reset => saldo_reg[1].ACLR
+reset => saldo_reg[2].ACLR
+reset => saldo_reg[3].ACLR
+reset => saldo_reg[4].ACLR
+reset => saldo_reg[5].ACLR
+reset => saldo_reg[6].ACLR
+reset => saldo_reg[7].ACLR
+coin5 => process_0.IN1
+coin10 => process_0.IN1
+saldo_out[0] <= saldo_reg[0].DB_MAX_OUTPUT_PORT_TYPE
+saldo_out[1] <= saldo_reg[1].DB_MAX_OUTPUT_PORT_TYPE
+saldo_out[2] <= saldo_reg[2].DB_MAX_OUTPUT_PORT_TYPE
+saldo_out[3] <= saldo_reg[3].DB_MAX_OUTPUT_PORT_TYPE
+saldo_out[4] <= saldo_reg[4].DB_MAX_OUTPUT_PORT_TYPE
+saldo_out[5] <= saldo_reg[5].DB_MAX_OUTPUT_PORT_TYPE
+saldo_out[6] <= saldo_reg[6].DB_MAX_OUTPUT_PORT_TYPE
+saldo_out[7] <= saldo_reg[7].DB_MAX_OUTPUT_PORT_TYPE
+
+

@@ -1,0 +1,45 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity saldo_handler is
+    port(
+        clk         : in  std_logic;
+        reset       : in  std_logic;
+        saldo_in    : in  unsigned(7 downto 0);
+        cambio_in   : in  unsigned(7 downto 0);
+        show_cambio : in  std_logic;
+        saldo_units : out unsigned(3 downto 0);
+        saldo_tens  : out unsigned(3 downto 0)
+    );
+end entity;
+
+architecture rtl of saldo_handler is
+    signal mostrar_cambio : std_logic := '0';
+    signal value : unsigned(7 downto 0);
+begin
+    process(clk, reset)
+        variable v : integer;
+    begin
+        if reset='1' then
+            mostrar_cambio <= '0';
+        elsif rising_edge(clk) then
+            if show_cambio='1' then
+                mostrar_cambio <= '1';
+            end if;
+        end if;
+
+        if mostrar_cambio='1' then
+            value <= cambio_in;
+        else
+            value <= saldo_in;
+        end if;
+
+        v := to_integer(value);
+        if v < 0 then v := 0; end if;
+        if v > 95 then v := 95; end if;
+
+        saldo_units <= to_unsigned(v mod 10, 4);
+        saldo_tens  <= to_unsigned((v/10) mod 10, 4);
+    end process;
+end rtl;

@@ -1,0 +1,30 @@
+|saldo_handler
+clk => mostrar_cambio.CLK
+reset => mostrar_cambio.ACLR
+saldo_in[0] => value[0].DATAA
+saldo_in[1] => value[1].DATAA
+saldo_in[2] => value[2].DATAA
+saldo_in[3] => value[3].DATAA
+saldo_in[4] => value[4].DATAA
+saldo_in[5] => value[5].DATAA
+saldo_in[6] => value[6].DATAA
+saldo_in[7] => value[7].DATAA
+cambio_in[0] => value[0].DATAB
+cambio_in[1] => value[1].DATAB
+cambio_in[2] => value[2].DATAB
+cambio_in[3] => value[3].DATAB
+cambio_in[4] => value[4].DATAB
+cambio_in[5] => value[5].DATAB
+cambio_in[6] => value[6].DATAB
+cambio_in[7] => value[7].DATAB
+show_cambio => mostrar_cambio.ENA
+saldo_units[0] <= Mod0.DB_MAX_OUTPUT_PORT_TYPE
+saldo_units[1] <= Mod0.DB_MAX_OUTPUT_PORT_TYPE
+saldo_units[2] <= Mod0.DB_MAX_OUTPUT_PORT_TYPE
+saldo_units[3] <= Mod0.DB_MAX_OUTPUT_PORT_TYPE
+saldo_tens[0] <= Mod1.DB_MAX_OUTPUT_PORT_TYPE
+saldo_tens[1] <= Mod1.DB_MAX_OUTPUT_PORT_TYPE
+saldo_tens[2] <= Mod1.DB_MAX_OUTPUT_PORT_TYPE
+saldo_tens[3] <= Mod1.DB_MAX_OUTPUT_PORT_TYPE
+
+

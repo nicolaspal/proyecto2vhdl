@@ -1,0 +1,22 @@
+
+State Machine - |top_vending|servo_controller:servo9_ctrl|servo_state
+Name servo_state.HOLDING_0 servo_state.MOVING_TO_0 servo_state.HOLDING_180 servo_state.MOVING_TO_180 servo_state.OFF 
+servo_state.OFF 0 0 0 0 0 
+servo_state.MOVING_TO_180 0 0 0 1 1 
+servo_state.HOLDING_180 0 0 1 0 1 
+servo_state.MOVING_TO_0 0 1 0 0 1 
+servo_state.HOLDING_0 1 0 0 0 1 
+
+State Machine - |top_vending|servo_controller:servo0_ctrl|servo_state
+Name servo_state.HOLDING_0 servo_state.MOVING_TO_0 servo_state.HOLDING_180 servo_state.MOVING_TO_180 servo_state.OFF 
+servo_state.OFF 0 0 0 0 0 
+servo_state.MOVING_TO_180 0 0 0 1 1 
+servo_state.HOLDING_180 0 0 1 0 1 
+servo_state.MOVING_TO_0 0 1 0 0 1 
+servo_state.HOLDING_0 1 0 0 0 1 
+
+State Machine - |top_vending|stock_manager:stocker|state
+Name state.DISP state.WAITING state.IDLE 
+state.IDLE 0 0 0 
+state.WAITING 0 1 1 
+state.DISP 1 0 1 

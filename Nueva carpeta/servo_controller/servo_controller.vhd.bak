@@ -1,0 +1,81 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity servo_controller is
+    port(
+        clk       : in  std_logic;  -- 50 MHz
+        reset     : in  std_logic;
+        enable    : in  std_logic;  -- Activar movimiento
+        servo_pwm : out std_logic   -- Señal PWM al servo
+    );
+end entity;
+
+architecture rtl of servo_controller is
+    -- Periodo PWM = 20ms (50Hz) para servos estándar
+    constant PWM_PERIOD : integer := 1000000;  -- 20ms a 50MHz
+    
+    -- Anchos de pulso típicos:
+    -- 1.0ms (50000 counts) = 0°
+    -- 1.5ms (75000 counts) = 90°
+    -- 2.0ms (100000 counts) = 180°
+    constant PULSE_MIN  : integer := 50000;   -- 1.0ms
+    constant PULSE_MID  : integer := 75000;   -- 1.5ms (posición neutral)
+    constant PULSE_MAX  : integer := 100000;  -- 2.0ms
+    
+    signal counter      : integer range 0 to PWM_PERIOD := 0;
+    signal pulse_width  : integer range 0 to PULSE_MAX := PULSE_MID;
+    signal pwm_out      : std_logic := '0';
+    
+    -- Timer para movimiento del servo (2 segundos activo)
+    signal active_timer : integer range 0 to 100000000 := 0;
+    signal is_active    : std_logic := '0';
+    
+begin
+
+    process(clk, reset)
+    begin
+        if reset = '1' then
+            counter      <= 0;
+            pulse_width  <= PULSE_MID;
+            active_timer <= 0;
+            is_active    <= '0';
+            pwm_out      <= '0';
+            
+        elsif rising_edge(clk) then
+            -- Control de activación del servo
+            if enable = '1' and is_active = '0' then
+                is_active    <= '1';
+                active_timer <= 100000000;  -- 2 segundos a 50MHz
+                pulse_width  <= PULSE_MAX;   -- Mover a 180°
+            end if;
+            
+            -- Timer de activación
+            if is_active = '1' then
+                if active_timer > 0 then
+                    active_timer <= active_timer - 1;
+                else
+                    is_active   <= '0';
+                    pulse_width <= PULSE_MID;  -- Volver a posición neutral
+                end if;
+            end if;
+            
+            -- Generador PWM
+            if counter < PWM_PERIOD then
+                counter <= counter + 1;
+            else
+                counter <= 0;
+            end if;
+            
+            -- Generar señal PWM
+            if counter < pulse_width then
+                pwm_out <= '1';
+            else
+                pwm_out <= '0';
+            end if;
+        end if;
+    end process;
+    
+    servo_pwm <= pwm_out;
+
+end rtl;

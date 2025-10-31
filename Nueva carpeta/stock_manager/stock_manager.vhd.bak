@@ -1,0 +1,46 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity stock_manager is
+    port(
+        clk        : in  std_logic;
+        reset      : in  std_logic;
+        prod_sel   : in  unsigned(3 downto 0);
+        saldo_in   : in  unsigned(7 downto 0);
+        precio_in  : in  unsigned(7 downto 0);
+        buy_btn    : in  std_logic;
+        stock_out  : out unsigned(3 downto 0);
+        cambio_out : out unsigned(7 downto 0);
+        led_alert  : out std_logic;
+        led_disp   : out std_logic;
+        ready      : out std_logic
+    );
+end entity;
+
+architecture rtl of stock_manager is
+    type stock_array is array (0 to 15) of unsigned(3 downto 0);
+    signal stock : stock_array := (others => "0011"); -- cada producto inicia con 3
+    signal cambio_reg : unsigned(7 downto 0) := (others=>'0');
+begin
+    process(clk, reset)
+    begin
+        if reset='1' then
+            stock <= (others => "0011");
+            cambio_reg <= (others=>'0');
+        elsif rising_edge(clk) then
+            if buy_btn='1' then
+                if saldo_in >= precio_in and stock(to_integer(prod_sel)) > 0 then
+                    stock(to_integer(prod_sel)) <= stock(to_integer(prod_sel)) - 1;
+                    cambio_reg <= saldo_in - precio_in;
+                end if;
+            end if;
+        end if;
+    end process;
+
+    stock_out  <= stock(to_integer(prod_sel));
+    cambio_out <= cambio_reg;
+    led_alert  <= '1' when stock(to_integer(prod_sel))=0 else '0';
+    led_disp   <= '1' when saldo_in >= precio_in and stock(to_integer(prod_sel)) > 0 else '0';
+    ready      <= '1' when saldo_in >= precio_in and stock(to_integer(prod_sel)) > 0 else '0';
+end rtl;

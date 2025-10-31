@@ -1,0 +1,8 @@
+
+State Machine - |fsm_controller|state
+Name state.SHOW_CHANGE state.WAIT_30S state.DISPENSE state.CHECK_BAL state.IDLE 
+state.IDLE 0 0 0 0 0 
+state.CHECK_BAL 0 0 0 1 1 
+state.DISPENSE 0 0 1 0 1 
+state.WAIT_30S 0 1 0 0 1 
+state.SHOW_CHANGE 1 0 0 0 1 

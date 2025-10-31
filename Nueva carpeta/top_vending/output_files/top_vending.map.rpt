@@ -1,0 +1,704 @@
+Analysis & Synthesis report for top_vending
+Thu Oct 30 15:35:06 2025
+Quartus II 64-Bit Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |top_vending|servo_controller:servo9_ctrl|servo_state
+  9. State Machine - |top_vending|servo_controller:servo0_ctrl|servo_state
+ 10. State Machine - |top_vending|stock_manager:stocker|state
+ 11. Registers Removed During Synthesis
+ 12. General Register Statistics
+ 13. Inverted Register Statistics
+ 14. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 15. Parameter Settings for Inferred Entity Instance: saldo_handler:saldo_sel|lpm_divide:Mod0
+ 16. Parameter Settings for Inferred Entity Instance: saldo_handler:saldo_sel|lpm_divide:Div0
+ 17. Parameter Settings for Inferred Entity Instance: saldo_handler:saldo_sel|lpm_divide:Mod1
+ 18. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0
+ 19. Parameter Settings for Inferred Entity Instance: lpm_divide:Div0
+ 20. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod1
+ 21. Elapsed Time Per Partition
+ 22. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++---------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                    ;
++------------------------------------+--------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Thu Oct 30 15:35:06 2025      ;
+; Quartus II 64-Bit Version          ; 13.1.0 Build 162 10/23/2013 SJ Web Edition ;
+; Revision Name                      ; top_vending                                ;
+; Top-level Entity Name              ; top_vending                                ;
+; Family                             ; Cyclone III                                ;
+; Total logic elements               ; 680                                        ;
+;     Total combinational functions  ; 608                                        ;
+;     Dedicated logic registers      ; 249                                        ;
+; Total registers                    ; 249                                        ;
+; Total pins                         ; 55                                         ;
+; Total virtual pins                 ; 0                                          ;
+; Total memory bits                  ; 0                                          ;
+; Embedded Multiplier 9-bit elements ; 0                                          ;
+; Total PLLs                         ; 0                                          ;
++------------------------------------+--------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP3C16F484C6       ;                    ;
+; Top-level entity name                                                      ; top_vending        ; top_vending        ;
+; Family name                                                                ; Cyclone III        ; Cyclone IV GX      ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                 ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM Block Balancing                                                   ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; On                 ; On                 ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 8           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-12        ;   0.0%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                       ;
++--------------------------------------------+-----------------+------------------------------+----------------------------------------------------------------------+---------+
+; File Name with User-Entered Path           ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                         ; Library ;
++--------------------------------------------+-----------------+------------------------------+----------------------------------------------------------------------+---------+
+; ../servo_controller/servo_controller.vhd   ; yes             ; User VHDL File               ; C:/altera/13.1/vending_final/servo_controller/servo_controller.vhd   ;         ;
+; top_vending.vhd                            ; yes             ; User VHDL File               ; C:/altera/13.1/vending_final/top_vending/top_vending.vhd             ;         ;
+; ../clk_divider/clk_divider.vhd             ; yes             ; User VHDL File               ; C:/altera/13.1/vending_final/clk_divider/clk_divider.vhd             ;         ;
+; ../coin_counter/coin_counter.vhd           ; yes             ; User VHDL File               ; C:/altera/13.1/vending_final/coin_counter/coin_counter.vhd           ;         ;
+; ../product_selector/product_selector.vhd   ; yes             ; User VHDL File               ; C:/altera/13.1/vending_final/product_selector/product_selector.vhd   ;         ;
+; ../saldo_handler/saldo_handler.vhd         ; yes             ; User VHDL File               ; C:/altera/13.1/vending_final/saldo_handler/saldo_handler.vhd         ;         ;
+; ../seven_seg_decoder/seven_seg_decoder.vhd ; yes             ; User VHDL File               ; C:/altera/13.1/vending_final/seven_seg_decoder/seven_seg_decoder.vhd ;         ;
+; ../stock_manager/stock_manager.vhd         ; yes             ; User VHDL File               ; C:/altera/13.1/vending_final/stock_manager/stock_manager.vhd         ;         ;
+; lpm_divide.tdf                             ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/lpm_divide.tdf        ;         ;
+; abs_divider.inc                            ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/abs_divider.inc       ;         ;
+; sign_div_unsign.inc                        ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/sign_div_unsign.inc   ;         ;
+; aglobal131.inc                             ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/aglobal131.inc        ;         ;
+; db/lpm_divide_h8m.tdf                      ; yes             ; Auto-Generated Megafunction  ; C:/altera/13.1/vending_final/top_vending/db/lpm_divide_h8m.tdf       ;         ;
+; db/sign_div_unsign_fkh.tdf                 ; yes             ; Auto-Generated Megafunction  ; C:/altera/13.1/vending_final/top_vending/db/sign_div_unsign_fkh.tdf  ;         ;
+; db/alt_u_div_93f.tdf                       ; yes             ; Auto-Generated Megafunction  ; C:/altera/13.1/vending_final/top_vending/db/alt_u_div_93f.tdf        ;         ;
+; db/add_sub_unc.tdf                         ; yes             ; Auto-Generated Megafunction  ; C:/altera/13.1/vending_final/top_vending/db/add_sub_unc.tdf          ;         ;
+; db/add_sub_vnc.tdf                         ; yes             ; Auto-Generated Megafunction  ; C:/altera/13.1/vending_final/top_vending/db/add_sub_vnc.tdf          ;         ;
+; db/lpm_divide_agm.tdf                      ; yes             ; Auto-Generated Megafunction  ; C:/altera/13.1/vending_final/top_vending/db/lpm_divide_agm.tdf       ;         ;
+; db/sign_div_unsign_bkh.tdf                 ; yes             ; Auto-Generated Megafunction  ; C:/altera/13.1/vending_final/top_vending/db/sign_div_unsign_bkh.tdf  ;         ;
+; db/alt_u_div_13f.tdf                       ; yes             ; Auto-Generated Megafunction  ; C:/altera/13.1/vending_final/top_vending/db/alt_u_div_13f.tdf        ;         ;
+; db/lpm_divide_98m.tdf                      ; yes             ; Auto-Generated Megafunction  ; C:/altera/13.1/vending_final/top_vending/db/lpm_divide_98m.tdf       ;         ;
+; db/sign_div_unsign_7kh.tdf                 ; yes             ; Auto-Generated Megafunction  ; C:/altera/13.1/vending_final/top_vending/db/sign_div_unsign_7kh.tdf  ;         ;
+; db/alt_u_div_p2f.tdf                       ; yes             ; Auto-Generated Megafunction  ; C:/altera/13.1/vending_final/top_vending/db/alt_u_div_p2f.tdf        ;         ;
+; db/lpm_divide_6gm.tdf                      ; yes             ; Auto-Generated Megafunction  ; C:/altera/13.1/vending_final/top_vending/db/lpm_divide_6gm.tdf       ;         ;
++--------------------------------------------+-----------------+------------------------------+----------------------------------------------------------------------+---------+
+
+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimated Total logic elements              ; 680            ;
+;                                             ;                ;
+; Total combinational functions               ; 608            ;
+; Logic element usage by number of LUT inputs ;                ;
+;     -- 4 input functions                    ; 253            ;
+;     -- 3 input functions                    ; 93             ;
+;     -- <=2 input functions                  ; 262            ;
+;                                             ;                ;
+; Logic elements by mode                      ;                ;
+;     -- normal mode                          ; 412            ;
+;     -- arithmetic mode                      ; 196            ;
+;                                             ;                ;
+; Total registers                             ; 249            ;
+;     -- Dedicated logic registers            ; 249            ;
+;     -- I/O registers                        ; 0              ;
+;                                             ;                ;
+; I/O pins                                    ; 55             ;
+; Embedded Multiplier 9-bit elements          ; 0              ;
+; Maximum fan-out node                        ; CLOCK_50~input ;
+; Maximum fan-out                             ; 249            ;
+; Total fan-out                               ; 2764           ;
+; Average fan-out                             ; 2.86           ;
++---------------------------------------------+----------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                         ;
++-------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node                ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                  ; Library Name ;
++-------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------------------------+--------------+
+; |top_vending                              ; 608 (4)           ; 249 (6)      ; 0           ; 0            ; 0       ; 0         ; 55   ; 0            ; |top_vending                                                                                                                         ; work         ;
+;    |clk_divider:clkdiv|                   ; 47 (47)           ; 27 (27)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|clk_divider:clkdiv                                                                                                      ; work         ;
+;    |coin_counter:coins|                   ; 33 (33)           ; 9 (9)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|coin_counter:coins                                                                                                      ; work         ;
+;    |lpm_divide:Div0|                      ; 4 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|lpm_divide:Div0                                                                                                         ; work         ;
+;       |lpm_divide_6gm:auto_generated|     ; 4 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|lpm_divide:Div0|lpm_divide_6gm:auto_generated                                                                           ; work         ;
+;          |sign_div_unsign_7kh:divider|    ; 4 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|lpm_divide:Div0|lpm_divide_6gm:auto_generated|sign_div_unsign_7kh:divider                                               ; work         ;
+;             |alt_u_div_p2f:divider|       ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|lpm_divide:Div0|lpm_divide_6gm:auto_generated|sign_div_unsign_7kh:divider|alt_u_div_p2f:divider                         ; work         ;
+;    |lpm_divide:Mod0|                      ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|lpm_divide:Mod0                                                                                                         ; work         ;
+;       |lpm_divide_98m:auto_generated|     ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|lpm_divide:Mod0|lpm_divide_98m:auto_generated                                                                           ; work         ;
+;          |sign_div_unsign_7kh:divider|    ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|lpm_divide:Mod0|lpm_divide_98m:auto_generated|sign_div_unsign_7kh:divider                                               ; work         ;
+;             |alt_u_div_p2f:divider|       ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|lpm_divide:Mod0|lpm_divide_98m:auto_generated|sign_div_unsign_7kh:divider|alt_u_div_p2f:divider                         ; work         ;
+;    |product_selector:selector|            ; 6 (6)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|product_selector:selector                                                                                               ; work         ;
+;    |saldo_handler:saldo_sel|              ; 143 (14)          ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel                                                                                                 ; work         ;
+;       |lpm_divide:Div0|                   ; 47 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel|lpm_divide:Div0                                                                                 ; work         ;
+;          |lpm_divide_agm:auto_generated|  ; 47 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel|lpm_divide:Div0|lpm_divide_agm:auto_generated                                                   ; work         ;
+;             |sign_div_unsign_bkh:divider| ; 47 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel|lpm_divide:Div0|lpm_divide_agm:auto_generated|sign_div_unsign_bkh:divider                       ; work         ;
+;                |alt_u_div_13f:divider|    ; 47 (47)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel|lpm_divide:Div0|lpm_divide_agm:auto_generated|sign_div_unsign_bkh:divider|alt_u_div_13f:divider ; work         ;
+;       |lpm_divide:Mod0|                   ; 69 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel|lpm_divide:Mod0                                                                                 ; work         ;
+;          |lpm_divide_h8m:auto_generated|  ; 69 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel|lpm_divide:Mod0|lpm_divide_h8m:auto_generated                                                   ; work         ;
+;             |sign_div_unsign_fkh:divider| ; 69 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel|lpm_divide:Mod0|lpm_divide_h8m:auto_generated|sign_div_unsign_fkh:divider                       ; work         ;
+;                |alt_u_div_93f:divider|    ; 69 (69)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel|lpm_divide:Mod0|lpm_divide_h8m:auto_generated|sign_div_unsign_fkh:divider|alt_u_div_93f:divider ; work         ;
+;       |lpm_divide:Mod1|                   ; 13 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel|lpm_divide:Mod1                                                                                 ; work         ;
+;          |lpm_divide_h8m:auto_generated|  ; 13 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel|lpm_divide:Mod1|lpm_divide_h8m:auto_generated                                                   ; work         ;
+;             |sign_div_unsign_fkh:divider| ; 13 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel|lpm_divide:Mod1|lpm_divide_h8m:auto_generated|sign_div_unsign_fkh:divider                       ; work         ;
+;                |alt_u_div_93f:divider|    ; 13 (13)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|saldo_handler:saldo_sel|lpm_divide:Mod1|lpm_divide_h8m:auto_generated|sign_div_unsign_fkh:divider|alt_u_div_93f:divider ; work         ;
+;    |servo_controller:servo0_ctrl|         ; 109 (109)         ; 56 (56)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|servo_controller:servo0_ctrl                                                                                            ; work         ;
+;    |servo_controller:servo9_ctrl|         ; 109 (109)         ; 56 (56)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|servo_controller:servo9_ctrl                                                                                            ; work         ;
+;    |seven_seg_decoder:dec0|               ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|seven_seg_decoder:dec0                                                                                                  ; work         ;
+;    |seven_seg_decoder:dec1|               ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|seven_seg_decoder:dec1                                                                                                  ; work         ;
+;    |seven_seg_decoder:dec2|               ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|seven_seg_decoder:dec2                                                                                                  ; work         ;
+;    |stock_manager:stocker|                ; 125 (125)         ; 94 (94)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_vending|stock_manager:stocker                                                                                                   ; work         ;
++-------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |top_vending|servo_controller:servo9_ctrl|servo_state                                                                               ;
++---------------------------+-----------------------+-------------------------+-------------------------+---------------------------+-----------------+
+; Name                      ; servo_state.HOLDING_0 ; servo_state.MOVING_TO_0 ; servo_state.HOLDING_180 ; servo_state.MOVING_TO_180 ; servo_state.OFF ;
++---------------------------+-----------------------+-------------------------+-------------------------+---------------------------+-----------------+
+; servo_state.OFF           ; 0                     ; 0                       ; 0                       ; 0                         ; 0               ;
+; servo_state.MOVING_TO_180 ; 0                     ; 0                       ; 0                       ; 1                         ; 1               ;
+; servo_state.HOLDING_180   ; 0                     ; 0                       ; 1                       ; 0                         ; 1               ;
+; servo_state.MOVING_TO_0   ; 0                     ; 1                       ; 0                       ; 0                         ; 1               ;
+; servo_state.HOLDING_0     ; 1                     ; 0                       ; 0                       ; 0                         ; 1               ;
++---------------------------+-----------------------+-------------------------+-------------------------+---------------------------+-----------------+
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |top_vending|servo_controller:servo0_ctrl|servo_state                                                                               ;
++---------------------------+-----------------------+-------------------------+-------------------------+---------------------------+-----------------+
+; Name                      ; servo_state.HOLDING_0 ; servo_state.MOVING_TO_0 ; servo_state.HOLDING_180 ; servo_state.MOVING_TO_180 ; servo_state.OFF ;
++---------------------------+-----------------------+-------------------------+-------------------------+---------------------------+-----------------+
+; servo_state.OFF           ; 0                     ; 0                       ; 0                       ; 0                         ; 0               ;
+; servo_state.MOVING_TO_180 ; 0                     ; 0                       ; 0                       ; 1                         ; 1               ;
+; servo_state.HOLDING_180   ; 0                     ; 0                       ; 1                       ; 0                         ; 1               ;
+; servo_state.MOVING_TO_0   ; 0                     ; 1                       ; 0                       ; 0                         ; 1               ;
+; servo_state.HOLDING_0     ; 1                     ; 0                       ; 0                       ; 0                         ; 1               ;
++---------------------------+-----------------------+-------------------------+-------------------------+---------------------------+-----------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------+
+; State Machine - |top_vending|stock_manager:stocker|state ;
++---------------+------------+---------------+-------------+
+; Name          ; state.DISP ; state.WAITING ; state.IDLE  ;
++---------------+------------+---------------+-------------+
+; state.IDLE    ; 0          ; 0             ; 0           ;
+; state.WAITING ; 0          ; 1             ; 1           ;
+; state.DISP    ; 1          ; 0             ; 1           ;
++---------------+------------+---------------+-------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                  ;
++----------------------------------------------------------+----------------------------------------------------------+
+; Register name                                            ; Reason for Removal                                       ;
++----------------------------------------------------------+----------------------------------------------------------+
+; servo_controller:servo9_ctrl|pulse_width[0..2,4,9,10,12] ; Stuck at GND due to stuck port data_in                   ;
+; servo_controller:servo0_ctrl|pulse_width[0..2,4,9,10,12] ; Stuck at GND due to stuck port data_in                   ;
+; servo_controller:servo9_ctrl|pulse_width[6,11,15]        ; Merged with servo_controller:servo9_ctrl|pulse_width[16] ;
+; servo_controller:servo9_ctrl|pulse_width[3,13]           ; Merged with servo_controller:servo9_ctrl|pulse_width[14] ;
+; servo_controller:servo9_ctrl|pulse_width[5,7]            ; Merged with servo_controller:servo9_ctrl|pulse_width[8]  ;
+; servo_controller:servo0_ctrl|pulse_width[6,11,15]        ; Merged with servo_controller:servo0_ctrl|pulse_width[16] ;
+; servo_controller:servo0_ctrl|pulse_width[3,13]           ; Merged with servo_controller:servo0_ctrl|pulse_width[14] ;
+; servo_controller:servo0_ctrl|pulse_width[5,7]            ; Merged with servo_controller:servo0_ctrl|pulse_width[8]  ;
+; stock_manager:stocker|state.IDLE                         ; Lost fanout                                              ;
+; stock_manager:stocker|state.DISP                         ; Lost fanout                                              ;
+; servo_controller:servo0_ctrl|servo_state.OFF             ; Merged with servo_controller:servo0_ctrl|pwm_active      ;
+; servo_controller:servo9_ctrl|servo_state.OFF             ; Merged with servo_controller:servo9_ctrl|pwm_active      ;
+; Total Number of Removed Registers = 32                   ;                                                          ;
++----------------------------------------------------------+----------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 249   ;
+; Number of registers using Synchronous Clear  ; 40    ;
+; Number of registers using Synchronous Load   ; 4     ;
+; Number of registers using Asynchronous Clear ; 249   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 103   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------+
+; Inverted Register Statistics                      ;
++-----------------------------------------+---------+
+; Inverted Register                       ; Fan out ;
++-----------------------------------------+---------+
+; key_sync[2]                             ; 3       ;
+; key_prev[2]                             ; 2       ;
+; stock_manager:stocker|stock_actual[0]   ; 1       ;
+; stock_manager:stocker|stock_actual[1]   ; 1       ;
+; stock_manager:stocker|stock_ram[10][0]  ; 1       ;
+; stock_manager:stocker|stock_ram[9][0]   ; 1       ;
+; stock_manager:stocker|stock_ram[8][0]   ; 1       ;
+; stock_manager:stocker|stock_ram[11][0]  ; 1       ;
+; stock_manager:stocker|stock_ram[5][0]   ; 1       ;
+; stock_manager:stocker|stock_ram[6][0]   ; 1       ;
+; stock_manager:stocker|stock_ram[4][0]   ; 1       ;
+; stock_manager:stocker|stock_ram[7][0]   ; 1       ;
+; stock_manager:stocker|stock_ram[2][0]   ; 1       ;
+; stock_manager:stocker|stock_ram[1][0]   ; 1       ;
+; stock_manager:stocker|stock_ram[0][0]   ; 1       ;
+; stock_manager:stocker|stock_ram[3][0]   ; 1       ;
+; stock_manager:stocker|stock_ram[13][0]  ; 1       ;
+; stock_manager:stocker|stock_ram[14][0]  ; 1       ;
+; stock_manager:stocker|stock_ram[12][0]  ; 1       ;
+; stock_manager:stocker|stock_ram[15][0]  ; 1       ;
+; stock_manager:stocker|stock_ram[12][1]  ; 1       ;
+; stock_manager:stocker|stock_ram[10][1]  ; 1       ;
+; stock_manager:stocker|stock_ram[8][1]   ; 1       ;
+; stock_manager:stocker|stock_ram[14][1]  ; 1       ;
+; stock_manager:stocker|stock_ram[5][1]   ; 1       ;
+; stock_manager:stocker|stock_ram[3][1]   ; 1       ;
+; stock_manager:stocker|stock_ram[1][1]   ; 1       ;
+; stock_manager:stocker|stock_ram[7][1]   ; 1       ;
+; stock_manager:stocker|stock_ram[4][1]   ; 1       ;
+; stock_manager:stocker|stock_ram[2][1]   ; 1       ;
+; stock_manager:stocker|stock_ram[0][1]   ; 1       ;
+; stock_manager:stocker|stock_ram[6][1]   ; 1       ;
+; stock_manager:stocker|stock_ram[13][1]  ; 1       ;
+; stock_manager:stocker|stock_ram[11][1]  ; 1       ;
+; stock_manager:stocker|stock_ram[9][1]   ; 1       ;
+; stock_manager:stocker|stock_ram[15][1]  ; 1       ;
+; key_prev[1]                             ; 1       ;
+; key_sync[1]                             ; 2       ;
+; key_sync[0]                             ; 2       ;
+; key_prev[0]                             ; 1       ;
+; Total number of inverted registers = 40 ;         ;
++-----------------------------------------+---------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------+
+; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |top_vending|servo_controller:servo0_ctrl|counter[3]       ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |top_vending|servo_controller:servo9_ctrl|counter[10]      ;
+; 4:1                ; 7 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; Yes        ; |top_vending|coin_counter:coins|saldo_reg[2]               ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 2 LEs                ; 4 LEs                  ; Yes        ; |top_vending|stock_manager:stocker|cambio_timer[0]         ;
+; 6:1                ; 5 bits    ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |top_vending|stock_manager:stocker|timer_30s[0]            ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |top_vending|stock_manager:stocker|dispense_pulse_count[0] ;
+; 6:1                ; 17 bits   ; 68 LEs        ; 17 LEs               ; 51 LEs                 ; Yes        ; |top_vending|servo_controller:servo9_ctrl|hold_timer[20]   ;
+; 6:1                ; 17 bits   ; 68 LEs        ; 17 LEs               ; 51 LEs                 ; Yes        ; |top_vending|servo_controller:servo0_ctrl|hold_timer[22]   ;
+; 8:1                ; 10 bits   ; 50 LEs        ; 20 LEs               ; 30 LEs                 ; Yes        ; |top_vending|servo_controller:servo9_ctrl|hold_timer[19]   ;
+; 8:1                ; 10 bits   ; 50 LEs        ; 20 LEs               ; 30 LEs                 ; Yes        ; |top_vending|servo_controller:servo0_ctrl|hold_timer[7]    ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |top_vending|saldo_handler:saldo_sel|v[4]                  ;
+; 16:1               ; 4 bits    ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; No         ; |top_vending|stock_manager:stocker|Mux1                    ;
+; 6:1                ; 3 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |top_vending|stock_manager:stocker|Selector11              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: saldo_handler:saldo_sel|lpm_divide:Mod0 ;
++------------------------+----------------+------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                           ;
++------------------------+----------------+------------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                        ;
+; LPM_WIDTHD             ; 8              ; Untyped                                        ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                        ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                        ;
+; LPM_PIPELINE           ; 0              ; Untyped                                        ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                        ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                        ;
+; CBXI_PARAMETER         ; lpm_divide_h8m ; Untyped                                        ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                        ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                        ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                     ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                   ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                   ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                 ;
++------------------------+----------------+------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: saldo_handler:saldo_sel|lpm_divide:Div0 ;
++------------------------+----------------+------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                           ;
++------------------------+----------------+------------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                        ;
+; LPM_WIDTHD             ; 4              ; Untyped                                        ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                        ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                        ;
+; LPM_PIPELINE           ; 0              ; Untyped                                        ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                        ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                        ;
+; CBXI_PARAMETER         ; lpm_divide_agm ; Untyped                                        ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                        ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                        ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                     ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                   ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                   ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                 ;
++------------------------+----------------+------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: saldo_handler:saldo_sel|lpm_divide:Mod1 ;
++------------------------+----------------+------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                           ;
++------------------------+----------------+------------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                        ;
+; LPM_WIDTHD             ; 8              ; Untyped                                        ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                        ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                        ;
+; LPM_PIPELINE           ; 0              ; Untyped                                        ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                        ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                        ;
+; CBXI_PARAMETER         ; lpm_divide_h8m ; Untyped                                        ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                        ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                        ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                     ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                   ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                   ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                 ;
++------------------------+----------------+------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 4              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_98m ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 4              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_6gm ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod1 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 4              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_98m ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:02     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Analysis & Synthesis
+    Info: Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
+    Info: Processing started: Thu Oct 30 15:34:55 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off top_vending -c top_vending
+Info (11104): Parallel Compilation has detected 12 hyper-threaded processors. However, the extra hyper-threaded processors will not be used by default. Parallel Compilation will use 8 of the 8 physical processors detected instead.
+Info (12021): Found 2 design units, including 1 entities, in source file /altera/13.1/vending_final/servo_controller/servo_controller.vhd
+    Info (12022): Found design unit 1: servo_controller-rtl
+    Info (12023): Found entity 1: servo_controller
+Info (12021): Found 2 design units, including 1 entities, in source file top_vending.vhd
+    Info (12022): Found design unit 1: top_vending-rtl
+    Info (12023): Found entity 1: top_vending
+Info (12021): Found 2 design units, including 1 entities, in source file /altera/13.1/vending_final/clk_divider/clk_divider.vhd
+    Info (12022): Found design unit 1: clk_divider-rtl
+    Info (12023): Found entity 1: clk_divider
+Info (12021): Found 2 design units, including 1 entities, in source file /altera/13.1/vending_final/coin_counter/coin_counter.vhd
+    Info (12022): Found design unit 1: coin_counter-rtl
+    Info (12023): Found entity 1: coin_counter
+Info (12021): Found 2 design units, including 1 entities, in source file /altera/13.1/vending_final/product_selector/product_selector.vhd
+    Info (12022): Found design unit 1: product_selector-rtl
+    Info (12023): Found entity 1: product_selector
+Info (12021): Found 2 design units, including 1 entities, in source file /altera/13.1/vending_final/saldo_handler/saldo_handler.vhd
+    Info (12022): Found design unit 1: saldo_handler-rtl
+    Info (12023): Found entity 1: saldo_handler
+Info (12021): Found 2 design units, including 1 entities, in source file /altera/13.1/vending_final/seven_seg_decoder/seven_seg_decoder.vhd
+    Info (12022): Found design unit 1: seven_seg_decoder-rtl
+    Info (12023): Found entity 1: seven_seg_decoder
+Info (12021): Found 2 design units, including 1 entities, in source file /altera/13.1/vending_final/stock_manager/stock_manager.vhd
+    Info (12022): Found design unit 1: stock_manager-rtl
+    Info (12023): Found entity 1: stock_manager
+Info (12127): Elaborating entity "top_vending" for the top level hierarchy
+Info (12128): Elaborating entity "clk_divider" for hierarchy "clk_divider:clkdiv"
+Info (12128): Elaborating entity "coin_counter" for hierarchy "coin_counter:coins"
+Info (12128): Elaborating entity "product_selector" for hierarchy "product_selector:selector"
+Info (12128): Elaborating entity "stock_manager" for hierarchy "stock_manager:stocker"
+Info (12128): Elaborating entity "saldo_handler" for hierarchy "saldo_handler:saldo_sel"
+Info (12128): Elaborating entity "servo_controller" for hierarchy "servo_controller:servo0_ctrl"
+Info (12128): Elaborating entity "seven_seg_decoder" for hierarchy "seven_seg_decoder:dec0"
+Info (278001): Inferred 6 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "saldo_handler:saldo_sel|Mod0"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "saldo_handler:saldo_sel|Div0"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "saldo_handler:saldo_sel|Mod1"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod0"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod1"
+Info (12130): Elaborated megafunction instantiation "saldo_handler:saldo_sel|lpm_divide:Mod0"
+Info (12133): Instantiated megafunction "saldo_handler:saldo_sel|lpm_divide:Mod0" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "8"
+    Info (12134): Parameter "LPM_WIDTHD" = "8"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_h8m.tdf
+    Info (12023): Found entity 1: lpm_divide_h8m
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_fkh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_fkh
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_93f.tdf
+    Info (12023): Found entity 1: alt_u_div_93f
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_unc.tdf
+    Info (12023): Found entity 1: add_sub_unc
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_vnc.tdf
+    Info (12023): Found entity 1: add_sub_vnc
+Info (12130): Elaborated megafunction instantiation "saldo_handler:saldo_sel|lpm_divide:Div0"
+Info (12133): Instantiated megafunction "saldo_handler:saldo_sel|lpm_divide:Div0" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "8"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_agm.tdf
+    Info (12023): Found entity 1: lpm_divide_agm
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_bkh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_bkh
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_13f.tdf
+    Info (12023): Found entity 1: alt_u_div_13f
+Info (12130): Elaborated megafunction instantiation "saldo_handler:saldo_sel|lpm_divide:Mod1"
+Info (12133): Instantiated megafunction "saldo_handler:saldo_sel|lpm_divide:Mod1" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "8"
+    Info (12134): Parameter "LPM_WIDTHD" = "8"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod0"
+Info (12133): Instantiated megafunction "lpm_divide:Mod0" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "4"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_98m.tdf
+    Info (12023): Found entity 1: lpm_divide_98m
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_7kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_7kh
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_p2f.tdf
+    Info (12023): Found entity 1: alt_u_div_p2f
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0"
+Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "4"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_6gm.tdf
+    Info (12023): Found entity 1: lpm_divide_6gm
+Info (13000): Registers with preset signals will power-up high
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "HEX3[1]" is stuck at GND
+    Warning (13410): Pin "HEX3[2]" is stuck at GND
+    Warning (13410): Pin "HEX3[6]" is stuck at VCC
+Critical Warning (18061): Ignored Power-Up Level option on the following registers
+    Critical Warning (18010): Register stock_manager:stocker|stock_actual[0] will power up to High
+    Critical Warning (18010): Register stock_manager:stocker|stock_actual[1] will power up to High
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 2 registers lost all their fanouts during netlist optimizations.
+Info (17016): Found the following redundant logic cells in design
+    Info (17048): Logic cell "saldo_handler:saldo_sel|lpm_divide:Mod1|lpm_divide_h8m:auto_generated|sign_div_unsign_fkh:divider|alt_u_div_93f:divider|add_sub_7_result_int[0]~0"
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 4 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "SW[4]"
+    Warning (15610): No output dependent on input pin "SW[5]"
+    Warning (15610): No output dependent on input pin "SW[6]"
+    Warning (15610): No output dependent on input pin "SW[7]"
+Info (21057): Implemented 749 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 14 input pins
+    Info (21059): Implemented 41 output pins
+    Info (21061): Implemented 694 logic cells
+Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 12 warnings
+    Info: Peak virtual memory: 4743 megabytes
+    Info: Processing ended: Thu Oct 30 15:35:06 2025
+    Info: Elapsed time: 00:00:11
+    Info: Total CPU time (on all processors): 00:00:03
+
+

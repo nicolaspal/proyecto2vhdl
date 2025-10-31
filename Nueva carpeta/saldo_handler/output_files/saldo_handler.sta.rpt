@@ -1,0 +1,1778 @@
+TimeQuest Timing Analyzer report for saldo_handler
+Tue Sep 30 15:22:44 2025
+Quartus II 64-Bit Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow 1200mV 85C Model Fmax Summary
+  6. Timing Closure Recommendations
+  7. Slow 1200mV 85C Model Setup Summary
+  8. Slow 1200mV 85C Model Hold Summary
+  9. Slow 1200mV 85C Model Recovery Summary
+ 10. Slow 1200mV 85C Model Removal Summary
+ 11. Slow 1200mV 85C Model Minimum Pulse Width Summary
+ 12. Slow 1200mV 85C Model Setup: 'clk'
+ 13. Slow 1200mV 85C Model Hold: 'clk'
+ 14. Slow 1200mV 85C Model Minimum Pulse Width: 'clk'
+ 15. Setup Times
+ 16. Hold Times
+ 17. Clock to Output Times
+ 18. Minimum Clock to Output Times
+ 19. Propagation Delay
+ 20. Minimum Propagation Delay
+ 21. Slow 1200mV 85C Model Metastability Report
+ 22. Slow 1200mV 0C Model Fmax Summary
+ 23. Slow 1200mV 0C Model Setup Summary
+ 24. Slow 1200mV 0C Model Hold Summary
+ 25. Slow 1200mV 0C Model Recovery Summary
+ 26. Slow 1200mV 0C Model Removal Summary
+ 27. Slow 1200mV 0C Model Minimum Pulse Width Summary
+ 28. Slow 1200mV 0C Model Setup: 'clk'
+ 29. Slow 1200mV 0C Model Hold: 'clk'
+ 30. Slow 1200mV 0C Model Minimum Pulse Width: 'clk'
+ 31. Setup Times
+ 32. Hold Times
+ 33. Clock to Output Times
+ 34. Minimum Clock to Output Times
+ 35. Propagation Delay
+ 36. Minimum Propagation Delay
+ 37. Slow 1200mV 0C Model Metastability Report
+ 38. Fast 1200mV 0C Model Setup Summary
+ 39. Fast 1200mV 0C Model Hold Summary
+ 40. Fast 1200mV 0C Model Recovery Summary
+ 41. Fast 1200mV 0C Model Removal Summary
+ 42. Fast 1200mV 0C Model Minimum Pulse Width Summary
+ 43. Fast 1200mV 0C Model Setup: 'clk'
+ 44. Fast 1200mV 0C Model Hold: 'clk'
+ 45. Fast 1200mV 0C Model Minimum Pulse Width: 'clk'
+ 46. Setup Times
+ 47. Hold Times
+ 48. Clock to Output Times
+ 49. Minimum Clock to Output Times
+ 50. Propagation Delay
+ 51. Minimum Propagation Delay
+ 52. Fast 1200mV 0C Model Metastability Report
+ 53. Multicorner Timing Analysis Summary
+ 54. Setup Times
+ 55. Hold Times
+ 56. Clock to Output Times
+ 57. Minimum Clock to Output Times
+ 58. Propagation Delay
+ 59. Minimum Propagation Delay
+ 60. Board Trace Model Assignments
+ 61. Input Transition Times
+ 62. Slow Corner Signal Integrity Metrics
+ 63. Fast Corner Signal Integrity Metrics
+ 64. Setup Transfers
+ 65. Hold Transfers
+ 66. Report TCCS
+ 67. Report RSKM
+ 68. Unconstrained Paths
+ 69. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                       ;
++--------------------+----------------------------------------------------+
+; Quartus II Version ; Version 13.1.0 Build 162 10/23/2013 SJ Web Edition ;
+; Revision Name      ; saldo_handler                                      ;
+; Device Family      ; Cyclone III                                        ;
+; Device Name        ; EP3C16F484C6                                       ;
+; Timing Models      ; Final                                              ;
+; Delay Model        ; Combined                                           ;
+; Rise/Fall Delays   ; Enabled                                            ;
++--------------------+----------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 8           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 8           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-8         ; < 0.1%      ;
+;     Processors 9-12        ;   0.0%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; clk        ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Fmax Summary                                                                         ;
++-------------+-----------------+------------+---------------------------------------------------------------+
+; Fmax        ; Restricted Fmax ; Clock Name ; Note                                                          ;
++-------------+-----------------+------------+---------------------------------------------------------------+
+; 1515.15 MHz ; 250.0 MHz       ; clk        ; limit due to minimum period restriction (max I/O toggle rate) ;
++-------------+-----------------+------------+---------------------------------------------------------------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
+----------------------------------
+; Timing Closure Recommendations ;
+----------------------------------
+HTML report is unavailable in plain text report export.
+
+
++-------------------------------------+
+; Slow 1200mV 85C Model Setup Summary ;
++-------+-------+---------------------+
+; Clock ; Slack ; End Point TNS       ;
++-------+-------+---------------------+
+; clk   ; 0.340 ; 0.000               ;
++-------+-------+---------------------+
+
+
++------------------------------------+
+; Slow 1200mV 85C Model Hold Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 0.382 ; 0.000              ;
++-------+-------+--------------------+
+
+
+------------------------------------------
+; Slow 1200mV 85C Model Recovery Summary ;
+------------------------------------------
+No paths to report.
+
+
+-----------------------------------------
+; Slow 1200mV 85C Model Removal Summary ;
+-----------------------------------------
+No paths to report.
+
+
++---------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width Summary ;
++-------+--------+----------------------------------+
+; Clock ; Slack  ; End Point TNS                    ;
++-------+--------+----------------------------------+
+; clk   ; -3.000 ; -4.000                           ;
++-------+--------+----------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Setup: 'clk'                                                                            ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node      ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; 0.340 ; mostrar_cambio ; mostrar_cambio ; clk          ; clk         ; 1.000        ; -0.038     ; 0.637      ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Hold: 'clk'                                                                             ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node      ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; 0.382 ; mostrar_cambio ; mostrar_cambio ; clk          ; clk         ; 0.000        ; 0.038      ; 0.577      ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width: 'clk'                                                    ;
++--------+--------------+----------------+------------------+-------+------------+--------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target             ;
++--------+--------------+----------------+------------------+-------+------------+--------------------+
+; -3.000 ; 1.000        ; 4.000          ; Port Rate        ; clk   ; Rise       ; clk                ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; mostrar_cambio     ;
+; 0.181  ; 0.365        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; mostrar_cambio     ;
+; 0.339  ; 0.339        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~input|o        ;
+; 0.341  ; 0.341        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; mostrar_cambio|clk ;
+; 0.419  ; 0.635        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; mostrar_cambio     ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~input|i        ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~input|i        ;
+; 0.657  ; 0.657        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; mostrar_cambio|clk ;
+; 0.661  ; 0.661        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~input|o        ;
++--------+--------------+----------------+------------------+-------+------------+--------------------+
+
+
++-------------------------------------------------------------------------+
+; Setup Times                                                             ;
++-------------+------------+-------+-------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------+------------+-------+-------+------------+-----------------+
+; show_cambio ; clk        ; 1.691 ; 2.098 ; Rise       ; clk             ;
++-------------+------------+-------+-------+------------+-----------------+
+
+
++---------------------------------------------------------------------------+
+; Hold Times                                                                ;
++-------------+------------+--------+--------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------+------------+--------+--------+------------+-----------------+
+; show_cambio ; clk        ; -1.359 ; -1.744 ; Rise       ; clk             ;
++-------------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------------+
+; Clock to Output Times                                                         ;
++-----------------+------------+--------+--------+------------+-----------------+
+; Data Port       ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------------+------------+--------+--------+------------+-----------------+
+; saldo_tens[*]   ; clk        ; 17.161 ; 17.334 ; Rise       ; clk             ;
+;  saldo_tens[0]  ; clk        ; 17.161 ; 17.334 ; Rise       ; clk             ;
+;  saldo_tens[1]  ; clk        ; 16.076 ; 15.988 ; Rise       ; clk             ;
+;  saldo_tens[2]  ; clk        ; 16.094 ; 16.008 ; Rise       ; clk             ;
+;  saldo_tens[3]  ; clk        ; 16.092 ; 16.005 ; Rise       ; clk             ;
+; saldo_units[*]  ; clk        ; 18.745 ; 18.789 ; Rise       ; clk             ;
+;  saldo_units[0] ; clk        ; 18.132 ; 18.146 ; Rise       ; clk             ;
+;  saldo_units[1] ; clk        ; 18.745 ; 18.789 ; Rise       ; clk             ;
+;  saldo_units[2] ; clk        ; 17.437 ; 17.360 ; Rise       ; clk             ;
+;  saldo_units[3] ; clk        ; 17.497 ; 17.420 ; Rise       ; clk             ;
++-----------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                               ;
++-----------------+------------+-------+-------+------------+-----------------+
+; Data Port       ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------------+------------+-------+-------+------------+-----------------+
+; saldo_tens[*]   ; clk        ; 7.458 ; 7.404 ; Rise       ; clk             ;
+;  saldo_tens[0]  ; clk        ; 7.772 ; 7.731 ; Rise       ; clk             ;
+;  saldo_tens[1]  ; clk        ; 7.652 ; 7.663 ; Rise       ; clk             ;
+;  saldo_tens[2]  ; clk        ; 7.817 ; 7.825 ; Rise       ; clk             ;
+;  saldo_tens[3]  ; clk        ; 7.458 ; 7.404 ; Rise       ; clk             ;
+; saldo_units[*]  ; clk        ; 5.487 ; 5.524 ; Rise       ; clk             ;
+;  saldo_units[0] ; clk        ; 5.487 ; 5.524 ; Rise       ; clk             ;
+;  saldo_units[1] ; clk        ; 7.674 ; 7.801 ; Rise       ; clk             ;
+;  saldo_units[2] ; clk        ; 6.726 ; 6.722 ; Rise       ; clk             ;
+;  saldo_units[3] ; clk        ; 7.286 ; 7.282 ; Rise       ; clk             ;
++-----------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Propagation Delay                                                 ;
++--------------+----------------+--------+--------+--------+--------+
+; Input Port   ; Output Port    ; RR     ; RF     ; FR     ; FF     ;
++--------------+----------------+--------+--------+--------+--------+
+; cambio_in[0] ; saldo_units[0] ; 7.424  ;        ;        ; 7.899  ;
+; cambio_in[1] ; saldo_tens[0]  ; 9.907  ;        ;        ; 10.355 ;
+; cambio_in[1] ; saldo_units[0] ; 9.952  ; 9.966  ; 10.285 ; 10.271 ;
+; cambio_in[1] ; saldo_units[1] ; 10.565 ; 10.609 ; 10.878 ; 10.931 ;
+; cambio_in[1] ; saldo_units[2] ; 9.257  ; 9.180  ; 9.569  ; 9.501  ;
+; cambio_in[1] ; saldo_units[3] ; 9.317  ; 9.240  ; 9.659  ; 9.637  ;
+; cambio_in[2] ; saldo_tens[0]  ; 12.067 ; 12.647 ; 12.902 ; 12.608 ;
+; cambio_in[2] ; saldo_tens[1]  ; 11.389 ; 11.301 ; 11.612 ; 11.533 ;
+; cambio_in[2] ; saldo_tens[2]  ; 11.407 ; 11.321 ; 11.628 ; 11.551 ;
+; cambio_in[2] ; saldo_tens[3]  ; 11.405 ; 11.318 ; 11.631 ; 11.553 ;
+; cambio_in[2] ; saldo_units[0] ; 12.589 ; 12.575 ; 13.222 ; 13.236 ;
+; cambio_in[2] ; saldo_units[1] ; 13.182 ; 13.235 ; 13.835 ; 13.879 ;
+; cambio_in[2] ; saldo_units[2] ; 11.873 ; 11.805 ; 12.527 ; 12.450 ;
+; cambio_in[2] ; saldo_units[3] ; 11.963 ; 11.941 ; 12.587 ; 12.510 ;
+; cambio_in[3] ; saldo_tens[0]  ; 14.558 ; 14.380 ; 14.612 ; 15.192 ;
+; cambio_in[3] ; saldo_tens[1]  ; 13.268 ; 13.189 ; 13.934 ; 13.846 ;
+; cambio_in[3] ; saldo_tens[2]  ; 13.284 ; 13.207 ; 13.952 ; 13.866 ;
+; cambio_in[3] ; saldo_tens[3]  ; 13.287 ; 13.209 ; 13.950 ; 13.863 ;
+; cambio_in[3] ; saldo_units[0] ; 14.872 ; 14.886 ; 14.980 ; 14.966 ;
+; cambio_in[3] ; saldo_units[1] ; 15.485 ; 15.529 ; 15.573 ; 15.626 ;
+; cambio_in[3] ; saldo_units[2] ; 14.177 ; 14.100 ; 14.264 ; 14.196 ;
+; cambio_in[3] ; saldo_units[3] ; 14.237 ; 14.160 ; 14.354 ; 14.332 ;
+; cambio_in[4] ; saldo_tens[0]  ; 15.606 ; 15.816 ; 16.055 ; 16.228 ;
+; cambio_in[4] ; saldo_tens[1]  ; 14.558 ; 14.470 ; 14.970 ; 14.882 ;
+; cambio_in[4] ; saldo_tens[2]  ; 14.576 ; 14.490 ; 14.988 ; 14.902 ;
+; cambio_in[4] ; saldo_tens[3]  ; 14.574 ; 14.487 ; 14.986 ; 14.899 ;
+; cambio_in[4] ; saldo_units[0] ; 16.327 ; 16.341 ; 16.811 ; 16.825 ;
+; cambio_in[4] ; saldo_units[1] ; 16.940 ; 16.984 ; 17.424 ; 17.468 ;
+; cambio_in[4] ; saldo_units[2] ; 15.632 ; 15.555 ; 16.116 ; 16.039 ;
+; cambio_in[4] ; saldo_units[3] ; 15.692 ; 15.615 ; 16.176 ; 16.099 ;
+; cambio_in[5] ; saldo_tens[0]  ; 17.481 ; 17.654 ; 17.836 ; 18.009 ;
+; cambio_in[5] ; saldo_tens[1]  ; 16.396 ; 16.308 ; 16.751 ; 16.663 ;
+; cambio_in[5] ; saldo_tens[2]  ; 16.414 ; 16.328 ; 16.769 ; 16.683 ;
+; cambio_in[5] ; saldo_tens[3]  ; 16.412 ; 16.325 ; 16.767 ; 16.680 ;
+; cambio_in[5] ; saldo_units[0] ; 18.460 ; 18.474 ; 18.607 ; 18.621 ;
+; cambio_in[5] ; saldo_units[1] ; 19.073 ; 19.117 ; 19.220 ; 19.264 ;
+; cambio_in[5] ; saldo_units[2] ; 17.765 ; 17.688 ; 17.912 ; 17.835 ;
+; cambio_in[5] ; saldo_units[3] ; 17.825 ; 17.748 ; 17.972 ; 17.895 ;
+; cambio_in[6] ; saldo_tens[0]  ; 17.318 ; 17.491 ; 17.648 ; 17.821 ;
+; cambio_in[6] ; saldo_tens[1]  ; 16.233 ; 16.145 ; 16.563 ; 16.475 ;
+; cambio_in[6] ; saldo_tens[2]  ; 16.251 ; 16.165 ; 16.581 ; 16.495 ;
+; cambio_in[6] ; saldo_tens[3]  ; 16.249 ; 16.162 ; 16.579 ; 16.492 ;
+; cambio_in[6] ; saldo_units[0] ; 18.297 ; 18.311 ; 18.419 ; 18.433 ;
+; cambio_in[6] ; saldo_units[1] ; 18.910 ; 18.954 ; 19.032 ; 19.076 ;
+; cambio_in[6] ; saldo_units[2] ; 17.602 ; 17.525 ; 17.724 ; 17.647 ;
+; cambio_in[6] ; saldo_units[3] ; 17.662 ; 17.585 ; 17.784 ; 17.707 ;
+; cambio_in[7] ; saldo_tens[0]  ; 17.635 ; 17.808 ; 18.019 ; 18.192 ;
+; cambio_in[7] ; saldo_tens[1]  ; 16.550 ; 16.462 ; 16.934 ; 16.846 ;
+; cambio_in[7] ; saldo_tens[2]  ; 16.568 ; 16.482 ; 16.952 ; 16.866 ;
+; cambio_in[7] ; saldo_tens[3]  ; 16.566 ; 16.479 ; 16.950 ; 16.863 ;
+; cambio_in[7] ; saldo_units[0] ; 18.614 ; 18.628 ; 18.790 ; 18.804 ;
+; cambio_in[7] ; saldo_units[1] ; 19.227 ; 19.271 ; 19.403 ; 19.447 ;
+; cambio_in[7] ; saldo_units[2] ; 17.919 ; 17.842 ; 18.095 ; 18.018 ;
+; cambio_in[7] ; saldo_units[3] ; 17.979 ; 17.902 ; 18.155 ; 18.078 ;
+; saldo_in[0]  ; saldo_units[0] ; 7.236  ;        ;        ; 7.742  ;
+; saldo_in[1]  ; saldo_tens[0]  ; 10.005 ;        ;        ; 10.439 ;
+; saldo_in[1]  ; saldo_units[0] ; 10.050 ; 10.064 ; 10.369 ; 10.355 ;
+; saldo_in[1]  ; saldo_units[1] ; 10.663 ; 10.707 ; 10.962 ; 11.015 ;
+; saldo_in[1]  ; saldo_units[2] ; 9.355  ; 9.278  ; 9.653  ; 9.585  ;
+; saldo_in[1]  ; saldo_units[3] ; 9.415  ; 9.338  ; 9.743  ; 9.721  ;
+; saldo_in[2]  ; saldo_tens[0]  ; 11.944 ; 12.524 ; 12.755 ; 12.461 ;
+; saldo_in[2]  ; saldo_tens[1]  ; 11.266 ; 11.178 ; 11.465 ; 11.386 ;
+; saldo_in[2]  ; saldo_tens[2]  ; 11.284 ; 11.198 ; 11.481 ; 11.404 ;
+; saldo_in[2]  ; saldo_tens[3]  ; 11.282 ; 11.195 ; 11.484 ; 11.406 ;
+; saldo_in[2]  ; saldo_units[0] ; 12.466 ; 12.452 ; 13.075 ; 13.089 ;
+; saldo_in[2]  ; saldo_units[1] ; 13.059 ; 13.112 ; 13.688 ; 13.732 ;
+; saldo_in[2]  ; saldo_units[2] ; 11.750 ; 11.682 ; 12.380 ; 12.303 ;
+; saldo_in[2]  ; saldo_units[3] ; 11.840 ; 11.818 ; 12.440 ; 12.363 ;
+; saldo_in[3]  ; saldo_tens[0]  ; 14.272 ; 14.094 ; 14.292 ; 14.872 ;
+; saldo_in[3]  ; saldo_tens[1]  ; 12.982 ; 12.903 ; 13.614 ; 13.526 ;
+; saldo_in[3]  ; saldo_tens[2]  ; 12.998 ; 12.921 ; 13.632 ; 13.546 ;
+; saldo_in[3]  ; saldo_tens[3]  ; 13.001 ; 12.923 ; 13.630 ; 13.543 ;
+; saldo_in[3]  ; saldo_units[0] ; 14.586 ; 14.600 ; 14.660 ; 14.646 ;
+; saldo_in[3]  ; saldo_units[1] ; 15.199 ; 15.243 ; 15.253 ; 15.306 ;
+; saldo_in[3]  ; saldo_units[2] ; 13.891 ; 13.814 ; 13.944 ; 13.876 ;
+; saldo_in[3]  ; saldo_units[3] ; 13.951 ; 13.874 ; 14.034 ; 14.012 ;
+; saldo_in[4]  ; saldo_tens[0]  ; 15.522 ; 15.732 ; 15.979 ; 16.152 ;
+; saldo_in[4]  ; saldo_tens[1]  ; 14.474 ; 14.386 ; 14.894 ; 14.806 ;
+; saldo_in[4]  ; saldo_tens[2]  ; 14.492 ; 14.406 ; 14.912 ; 14.826 ;
+; saldo_in[4]  ; saldo_tens[3]  ; 14.490 ; 14.403 ; 14.910 ; 14.823 ;
+; saldo_in[4]  ; saldo_units[0] ; 16.243 ; 16.257 ; 16.735 ; 16.749 ;
+; saldo_in[4]  ; saldo_units[1] ; 16.856 ; 16.900 ; 17.348 ; 17.392 ;
+; saldo_in[4]  ; saldo_units[2] ; 15.548 ; 15.471 ; 16.040 ; 15.963 ;
+; saldo_in[4]  ; saldo_units[3] ; 15.608 ; 15.531 ; 16.100 ; 16.023 ;
+; saldo_in[5]  ; saldo_tens[0]  ; 17.809 ; 17.982 ; 18.195 ; 18.368 ;
+; saldo_in[5]  ; saldo_tens[1]  ; 16.724 ; 16.636 ; 17.110 ; 17.022 ;
+; saldo_in[5]  ; saldo_tens[2]  ; 16.742 ; 16.656 ; 17.128 ; 17.042 ;
+; saldo_in[5]  ; saldo_tens[3]  ; 16.740 ; 16.653 ; 17.126 ; 17.039 ;
+; saldo_in[5]  ; saldo_units[0] ; 18.788 ; 18.802 ; 18.966 ; 18.980 ;
+; saldo_in[5]  ; saldo_units[1] ; 19.401 ; 19.445 ; 19.579 ; 19.623 ;
+; saldo_in[5]  ; saldo_units[2] ; 18.093 ; 18.016 ; 18.271 ; 18.194 ;
+; saldo_in[5]  ; saldo_units[3] ; 18.153 ; 18.076 ; 18.331 ; 18.254 ;
+; saldo_in[6]  ; saldo_tens[0]  ; 17.625 ; 17.798 ; 18.005 ; 18.178 ;
+; saldo_in[6]  ; saldo_tens[1]  ; 16.540 ; 16.452 ; 16.920 ; 16.832 ;
+; saldo_in[6]  ; saldo_tens[2]  ; 16.558 ; 16.472 ; 16.938 ; 16.852 ;
+; saldo_in[6]  ; saldo_tens[3]  ; 16.556 ; 16.469 ; 16.936 ; 16.849 ;
+; saldo_in[6]  ; saldo_units[0] ; 18.604 ; 18.618 ; 18.776 ; 18.790 ;
+; saldo_in[6]  ; saldo_units[1] ; 19.217 ; 19.261 ; 19.389 ; 19.433 ;
+; saldo_in[6]  ; saldo_units[2] ; 17.909 ; 17.832 ; 18.081 ; 18.004 ;
+; saldo_in[6]  ; saldo_units[3] ; 17.969 ; 17.892 ; 18.141 ; 18.064 ;
+; saldo_in[7]  ; saldo_tens[0]  ; 17.904 ; 18.077 ; 18.331 ; 18.504 ;
+; saldo_in[7]  ; saldo_tens[1]  ; 16.819 ; 16.731 ; 17.246 ; 17.158 ;
+; saldo_in[7]  ; saldo_tens[2]  ; 16.837 ; 16.751 ; 17.264 ; 17.178 ;
+; saldo_in[7]  ; saldo_tens[3]  ; 16.835 ; 16.748 ; 17.262 ; 17.175 ;
+; saldo_in[7]  ; saldo_units[0] ; 18.883 ; 18.897 ; 19.102 ; 19.116 ;
+; saldo_in[7]  ; saldo_units[1] ; 19.496 ; 19.540 ; 19.715 ; 19.759 ;
+; saldo_in[7]  ; saldo_units[2] ; 18.188 ; 18.111 ; 18.407 ; 18.330 ;
+; saldo_in[7]  ; saldo_units[3] ; 18.248 ; 18.171 ; 18.467 ; 18.390 ;
++--------------+----------------+--------+--------+--------+--------+
+
+
++-------------------------------------------------------------------+
+; Minimum Propagation Delay                                         ;
++--------------+----------------+--------+--------+--------+--------+
+; Input Port   ; Output Port    ; RR     ; RF     ; FR     ; FF     ;
++--------------+----------------+--------+--------+--------+--------+
+; cambio_in[0] ; saldo_units[0] ; 6.819  ;        ;        ; 7.254  ;
+; cambio_in[1] ; saldo_tens[0]  ; 8.721  ;        ;        ; 9.163  ;
+; cambio_in[1] ; saldo_units[0] ; 8.959  ; 8.892  ; 9.341  ; 9.377  ;
+; cambio_in[1] ; saldo_units[1] ; 8.548  ; 9.228  ; 9.613  ; 9.096  ;
+; cambio_in[1] ; saldo_units[2] ; 8.109  ; 8.068  ; 8.542  ; 8.530  ;
+; cambio_in[1] ; saldo_units[3] ; 8.169  ; 8.156  ; 8.712  ; 8.670  ;
+; cambio_in[2] ; saldo_tens[0]  ; 9.265  ; 10.075 ; 10.460 ; 9.687  ;
+; cambio_in[2] ; saldo_tens[1]  ; 8.996  ; 9.336  ; 9.842  ; 9.389  ;
+; cambio_in[2] ; saldo_tens[2]  ; 9.848  ; 9.798  ; 10.245 ; 10.224 ;
+; cambio_in[2] ; saldo_tens[3]  ; 9.872  ; 9.849  ; 10.379 ; 10.327 ;
+; cambio_in[2] ; saldo_units[0] ; 9.353  ; 9.286  ; 9.732  ; 9.768  ;
+; cambio_in[2] ; saldo_units[1] ; 9.988  ; 10.032 ; 10.396 ; 10.449 ;
+; cambio_in[2] ; saldo_units[2] ; 7.724  ; 8.214  ; 8.733  ; 8.153  ;
+; cambio_in[2] ; saldo_units[3] ; 8.563  ; 8.550  ; 9.103  ; 9.061  ;
+; cambio_in[3] ; saldo_tens[0]  ; 9.839  ; 9.955  ; 10.419 ; 10.319 ;
+; cambio_in[3] ; saldo_tens[1]  ; 9.124  ; 9.464  ; 10.028 ; 9.575  ;
+; cambio_in[3] ; saldo_tens[2]  ; 8.803  ; 9.360  ; 9.881  ; 9.217  ;
+; cambio_in[3] ; saldo_tens[3]  ; 9.677  ; 9.654  ; 10.194 ; 10.142 ;
+; cambio_in[3] ; saldo_units[0] ; 9.703  ; 9.636  ; 10.106 ; 10.142 ;
+; cambio_in[3] ; saldo_units[1] ; 10.338 ; 10.382 ; 10.770 ; 10.823 ;
+; cambio_in[3] ; saldo_units[2] ; 8.906  ; 8.953  ; 9.462  ; 9.272  ;
+; cambio_in[3] ; saldo_units[3] ; 8.149  ; 8.318  ; 8.764  ; 8.586  ;
+; cambio_in[4] ; saldo_tens[0]  ; 9.184  ; 9.202  ; 9.651  ; 9.557  ;
+; cambio_in[4] ; saldo_tens[1]  ; 8.921  ; 8.983  ; 9.450  ; 9.319  ;
+; cambio_in[4] ; saldo_tens[2]  ; 8.719  ; 9.003  ; 9.466  ; 9.131  ;
+; cambio_in[4] ; saldo_tens[3]  ; 8.077  ; 8.549  ; 9.048  ; 8.467  ;
+; cambio_in[4] ; saldo_units[0] ; 9.771  ; 9.704  ; 10.096 ; 10.132 ;
+; cambio_in[4] ; saldo_units[1] ; 10.406 ; 10.450 ; 10.760 ; 10.813 ;
+; cambio_in[4] ; saldo_units[2] ; 9.056  ; 9.021  ; 9.452  ; 9.384  ;
+; cambio_in[4] ; saldo_units[3] ; 9.157  ; 9.080  ; 9.511  ; 9.443  ;
+; cambio_in[5] ; saldo_tens[0]  ; 8.428  ; 9.126  ; 9.555  ; 8.877  ;
+; cambio_in[5] ; saldo_tens[1]  ; 8.195  ; 8.535  ; 9.083  ; 8.630  ;
+; cambio_in[5] ; saldo_tens[2]  ; 8.360  ; 8.917  ; 9.370  ; 8.792  ;
+; cambio_in[5] ; saldo_tens[3]  ; 8.001  ; 8.473  ; 8.952  ; 8.371  ;
+; cambio_in[5] ; saldo_units[0] ; 7.983  ; 9.581  ; 10.011 ; 8.355  ;
+; cambio_in[5] ; saldo_units[1] ; 9.342  ; 10.022 ; 10.321 ; 9.804  ;
+; cambio_in[5] ; saldo_units[2] ; 8.718  ; 8.862  ; 9.250  ; 9.063  ;
+; cambio_in[5] ; saldo_units[3] ; 8.805  ; 8.777  ; 9.241  ; 9.256  ;
+; cambio_in[6] ; saldo_tens[0]  ; 8.270  ; 9.496  ; 9.897  ; 8.695  ;
+; cambio_in[6] ; saldo_tens[1]  ; 8.417  ; 8.757  ; 9.279  ; 8.826  ;
+; cambio_in[6] ; saldo_tens[2]  ; 8.356  ; 8.913  ; 9.428  ; 8.764  ;
+; cambio_in[6] ; saldo_tens[3]  ; 8.698  ; 9.170  ; 9.650  ; 9.069  ;
+; cambio_in[6] ; saldo_units[0] ; 7.825  ; 9.528  ; 9.867  ; 8.173  ;
+; cambio_in[6] ; saldo_units[1] ; 9.184  ; 9.864  ; 10.139 ; 9.622  ;
+; cambio_in[6] ; saldo_units[2] ; 8.560  ; 8.704  ; 9.068  ; 8.881  ;
+; cambio_in[6] ; saldo_units[3] ; 8.647  ; 8.619  ; 9.059  ; 9.074  ;
+; cambio_in[7] ; saldo_tens[0]  ; 8.526  ; 9.752  ; 10.199 ; 8.997  ;
+; cambio_in[7] ; saldo_tens[1]  ; 8.673  ; 9.013  ; 9.581  ; 9.128  ;
+; cambio_in[7] ; saldo_tens[2]  ; 8.612  ; 9.169  ; 9.730  ; 9.066  ;
+; cambio_in[7] ; saldo_tens[3]  ; 8.994  ; 9.463  ; 9.982  ; 9.401  ;
+; cambio_in[7] ; saldo_units[0] ; 8.081  ; 9.784  ; 10.169 ; 8.475  ;
+; cambio_in[7] ; saldo_units[1] ; 9.440  ; 10.120 ; 10.441 ; 9.924  ;
+; cambio_in[7] ; saldo_units[2] ; 8.816  ; 8.960  ; 9.370  ; 9.183  ;
+; cambio_in[7] ; saldo_units[3] ; 8.903  ; 8.875  ; 9.361  ; 9.376  ;
+; saldo_in[0]  ; saldo_units[0] ; 6.614  ;        ;        ; 7.053  ;
+; saldo_in[1]  ; saldo_tens[0]  ; 8.811  ;        ;        ; 9.240  ;
+; saldo_in[1]  ; saldo_units[0] ; 9.049  ; 8.982  ; 9.418  ; 9.454  ;
+; saldo_in[1]  ; saldo_units[1] ; 8.638  ; 9.318  ; 9.690  ; 9.173  ;
+; saldo_in[1]  ; saldo_units[2] ; 8.199  ; 8.158  ; 8.619  ; 8.607  ;
+; saldo_in[1]  ; saldo_units[3] ; 8.259  ; 8.246  ; 8.789  ; 8.747  ;
+; saldo_in[2]  ; saldo_tens[0]  ; 9.149  ; 9.959  ; 10.319 ; 9.546  ;
+; saldo_in[2]  ; saldo_tens[1]  ; 8.880  ; 9.220  ; 9.701  ; 9.248  ;
+; saldo_in[2]  ; saldo_tens[2]  ; 9.732  ; 9.682  ; 10.104 ; 10.083 ;
+; saldo_in[2]  ; saldo_tens[3]  ; 9.756  ; 9.733  ; 10.238 ; 10.186 ;
+; saldo_in[2]  ; saldo_units[0] ; 9.237  ; 9.170  ; 9.591  ; 9.627  ;
+; saldo_in[2]  ; saldo_units[1] ; 9.872  ; 9.916  ; 10.255 ; 10.308 ;
+; saldo_in[2]  ; saldo_units[2] ; 7.608  ; 8.098  ; 8.592  ; 8.012  ;
+; saldo_in[2]  ; saldo_units[3] ; 8.447  ; 8.434  ; 8.962  ; 8.920  ;
+; saldo_in[3]  ; saldo_tens[0]  ; 9.614  ; 9.730  ; 10.174 ; 10.074 ;
+; saldo_in[3]  ; saldo_tens[1]  ; 8.899  ; 9.239  ; 9.783  ; 9.330  ;
+; saldo_in[3]  ; saldo_tens[2]  ; 8.578  ; 9.135  ; 9.636  ; 8.972  ;
+; saldo_in[3]  ; saldo_tens[3]  ; 9.452  ; 9.429  ; 9.949  ; 9.897  ;
+; saldo_in[3]  ; saldo_units[0] ; 9.478  ; 9.411  ; 9.861  ; 9.897  ;
+; saldo_in[3]  ; saldo_units[1] ; 10.113 ; 10.157 ; 10.525 ; 10.578 ;
+; saldo_in[3]  ; saldo_units[2] ; 8.681  ; 8.728  ; 9.217  ; 9.027  ;
+; saldo_in[3]  ; saldo_units[3] ; 7.924  ; 8.093  ; 8.519  ; 8.341  ;
+; saldo_in[4]  ; saldo_tens[0]  ; 9.103  ; 9.121  ; 9.583  ; 9.489  ;
+; saldo_in[4]  ; saldo_tens[1]  ; 8.840  ; 8.902  ; 9.382  ; 9.251  ;
+; saldo_in[4]  ; saldo_tens[2]  ; 8.638  ; 8.922  ; 9.398  ; 9.063  ;
+; saldo_in[4]  ; saldo_tens[3]  ; 7.996  ; 8.468  ; 8.980  ; 8.399  ;
+; saldo_in[4]  ; saldo_units[0] ; 9.690  ; 9.623  ; 10.028 ; 10.064 ;
+; saldo_in[4]  ; saldo_units[1] ; 10.325 ; 10.369 ; 10.692 ; 10.745 ;
+; saldo_in[4]  ; saldo_units[2] ; 8.975  ; 8.940  ; 9.384  ; 9.316  ;
+; saldo_in[4]  ; saldo_units[3] ; 9.076  ; 8.999  ; 9.443  ; 9.375  ;
+; saldo_in[5]  ; saldo_tens[0]  ; 8.600  ; 9.227  ; 9.633  ; 8.997  ;
+; saldo_in[5]  ; saldo_tens[1]  ; 8.296  ; 8.636  ; 9.161  ; 8.708  ;
+; saldo_in[5]  ; saldo_tens[2]  ; 8.461  ; 9.018  ; 9.448  ; 8.870  ;
+; saldo_in[5]  ; saldo_tens[3]  ; 8.102  ; 8.574  ; 9.030  ; 8.449  ;
+; saldo_in[5]  ; saldo_units[0] ; 8.273  ; 9.420  ; 9.814  ; 8.654  ;
+; saldo_in[5]  ; saldo_units[1] ; 9.076  ; 9.756  ; 10.086 ; 9.569  ;
+; saldo_in[5]  ; saldo_units[2] ; 8.453  ; 8.596  ; 9.015  ; 8.830  ;
+; saldo_in[5]  ; saldo_units[3] ; 8.573  ; 8.545  ; 9.042  ; 9.057  ;
+; saldo_in[6]  ; saldo_tens[0]  ; 8.422  ; 9.136  ; 9.568  ; 8.814  ;
+; saldo_in[6]  ; saldo_tens[1]  ; 8.773  ; 8.917  ; 9.367  ; 9.152  ;
+; saldo_in[6]  ; saldo_tens[2]  ; 8.742  ; 8.937  ; 9.383  ; 9.134  ;
+; saldo_in[6]  ; saldo_tens[3]  ; 8.011  ; 8.483  ; 8.965  ; 8.384  ;
+; saldo_in[6]  ; saldo_units[0] ; 8.095  ; 9.172  ; 9.603  ; 8.471  ;
+; saldo_in[6]  ; saldo_units[1] ; 8.898  ; 9.578  ; 9.903  ; 9.386  ;
+; saldo_in[6]  ; saldo_units[2] ; 8.275  ; 8.418  ; 8.832  ; 8.647  ;
+; saldo_in[6]  ; saldo_units[3] ; 8.395  ; 8.367  ; 8.859  ; 8.874  ;
+; saldo_in[7]  ; saldo_tens[0]  ; 8.641  ; 9.406  ; 9.864  ; 9.048  ;
+; saldo_in[7]  ; saldo_tens[1]  ; 8.992  ; 9.187  ; 9.663  ; 9.386  ;
+; saldo_in[7]  ; saldo_tens[2]  ; 8.961  ; 9.207  ; 9.679  ; 9.368  ;
+; saldo_in[7]  ; saldo_tens[3]  ; 8.281  ; 8.753  ; 9.261  ; 8.680  ;
+; saldo_in[7]  ; saldo_units[0] ; 8.314  ; 9.442  ; 9.865  ; 8.705  ;
+; saldo_in[7]  ; saldo_units[1] ; 9.117  ; 9.797  ; 10.137 ; 9.620  ;
+; saldo_in[7]  ; saldo_units[2] ; 8.494  ; 8.637  ; 9.066  ; 8.881  ;
+; saldo_in[7]  ; saldo_units[3] ; 8.614  ; 8.586  ; 9.093  ; 9.108  ;
++--------------+----------------+--------+--------+--------+--------+
+
+
+----------------------------------------------
+; Slow 1200mV 85C Model Metastability Report ;
+----------------------------------------------
+No synchronizer chains to report.
+
+
++------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Fmax Summary                                                                          ;
++-------------+-----------------+------------+---------------------------------------------------------------+
+; Fmax        ; Restricted Fmax ; Clock Name ; Note                                                          ;
++-------------+-----------------+------------+---------------------------------------------------------------+
+; 1721.17 MHz ; 250.0 MHz       ; clk        ; limit due to minimum period restriction (max I/O toggle rate) ;
++-------------+-----------------+------------+---------------------------------------------------------------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++------------------------------------+
+; Slow 1200mV 0C Model Setup Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 0.419 ; 0.000              ;
++-------+-------+--------------------+
+
+
++-----------------------------------+
+; Slow 1200mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; clk   ; 0.333 ; 0.000             ;
++-------+-------+-------------------+
+
+
+-----------------------------------------
+; Slow 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Slow 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width Summary ;
++-------+--------+---------------------------------+
+; Clock ; Slack  ; End Point TNS                   ;
++-------+--------+---------------------------------+
+; clk   ; -3.000 ; -4.000                          ;
++-------+--------+---------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Setup: 'clk'                                                                             ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node      ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; 0.419 ; mostrar_cambio ; mostrar_cambio ; clk          ; clk         ; 1.000        ; -0.034     ; 0.562      ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Hold: 'clk'                                                                              ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node      ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; 0.333 ; mostrar_cambio ; mostrar_cambio ; clk          ; clk         ; 0.000        ; 0.034      ; 0.511      ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width: 'clk'                                                     ;
++--------+--------------+----------------+------------------+-------+------------+--------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target             ;
++--------+--------------+----------------+------------------+-------+------------+--------------------+
+; -3.000 ; 1.000        ; 4.000          ; Port Rate        ; clk   ; Rise       ; clk                ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; mostrar_cambio     ;
+; 0.198  ; 0.382        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; mostrar_cambio     ;
+; 0.339  ; 0.339        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~input|o        ;
+; 0.358  ; 0.358        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; mostrar_cambio|clk ;
+; 0.402  ; 0.618        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; mostrar_cambio     ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~input|i        ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~input|i        ;
+; 0.642  ; 0.642        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; mostrar_cambio|clk ;
+; 0.661  ; 0.661        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~input|o        ;
++--------+--------------+----------------+------------------+-------+------------+--------------------+
+
+
++-------------------------------------------------------------------------+
+; Setup Times                                                             ;
++-------------+------------+-------+-------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------+------------+-------+-------+------------+-----------------+
+; show_cambio ; clk        ; 1.394 ; 1.736 ; Rise       ; clk             ;
++-------------+------------+-------+-------+------------+-----------------+
+
+
++---------------------------------------------------------------------------+
+; Hold Times                                                                ;
++-------------+------------+--------+--------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------+------------+--------+--------+------------+-----------------+
+; show_cambio ; clk        ; -1.103 ; -1.430 ; Rise       ; clk             ;
++-------------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------------+
+; Clock to Output Times                                                         ;
++-----------------+------------+--------+--------+------------+-----------------+
+; Data Port       ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------------+------------+--------+--------+------------+-----------------+
+; saldo_tens[*]   ; clk        ; 15.779 ; 15.918 ; Rise       ; clk             ;
+;  saldo_tens[0]  ; clk        ; 15.779 ; 15.918 ; Rise       ; clk             ;
+;  saldo_tens[1]  ; clk        ; 14.779 ; 14.672 ; Rise       ; clk             ;
+;  saldo_tens[2]  ; clk        ; 14.795 ; 14.690 ; Rise       ; clk             ;
+;  saldo_tens[3]  ; clk        ; 14.793 ; 14.688 ; Rise       ; clk             ;
+; saldo_units[*]  ; clk        ; 17.276 ; 17.302 ; Rise       ; clk             ;
+;  saldo_units[0] ; clk        ; 16.611 ; 16.594 ; Rise       ; clk             ;
+;  saldo_units[1] ; clk        ; 17.276 ; 17.302 ; Rise       ; clk             ;
+;  saldo_units[2] ; clk        ; 15.965 ; 15.872 ; Rise       ; clk             ;
+;  saldo_units[3] ; clk        ; 16.027 ; 15.933 ; Rise       ; clk             ;
++-----------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                               ;
++-----------------+------------+-------+-------+------------+-----------------+
+; Data Port       ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------------+------------+-------+-------+------------+-----------------+
+; saldo_tens[*]   ; clk        ; 7.038 ; 6.947 ; Rise       ; clk             ;
+;  saldo_tens[0]  ; clk        ; 7.296 ; 7.239 ; Rise       ; clk             ;
+;  saldo_tens[1]  ; clk        ; 7.201 ; 7.184 ; Rise       ; clk             ;
+;  saldo_tens[2]  ; clk        ; 7.363 ; 7.330 ; Rise       ; clk             ;
+;  saldo_tens[3]  ; clk        ; 7.038 ; 6.947 ; Rise       ; clk             ;
+; saldo_units[*]  ; clk        ; 5.271 ; 5.272 ; Rise       ; clk             ;
+;  saldo_units[0] ; clk        ; 5.271 ; 5.272 ; Rise       ; clk             ;
+;  saldo_units[1] ; clk        ; 7.352 ; 7.426 ; Rise       ; clk             ;
+;  saldo_units[2] ; clk        ; 6.382 ; 6.317 ; Rise       ; clk             ;
+;  saldo_units[3] ; clk        ; 6.882 ; 6.842 ; Rise       ; clk             ;
++-----------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Propagation Delay                                                 ;
++--------------+----------------+--------+--------+--------+--------+
+; Input Port   ; Output Port    ; RR     ; RF     ; FR     ; FF     ;
++--------------+----------------+--------+--------+--------+--------+
+; cambio_in[0] ; saldo_units[0] ; 6.892  ;        ;        ; 7.270  ;
+; cambio_in[1] ; saldo_tens[0]  ; 9.103  ;        ;        ; 9.446  ;
+; cambio_in[1] ; saldo_units[0] ; 9.144  ; 9.127  ; 9.421  ; 9.386  ;
+; cambio_in[1] ; saldo_units[1] ; 9.809  ; 9.835  ; 10.048 ; 10.082 ;
+; cambio_in[1] ; saldo_units[2] ; 8.498  ; 8.405  ; 8.737  ; 8.652  ;
+; cambio_in[1] ; saldo_units[3] ; 8.560  ; 8.466  ; 8.836  ; 8.780  ;
+; cambio_in[2] ; saldo_tens[0]  ; 11.017 ; 11.534 ; 11.766 ; 11.442 ;
+; cambio_in[2] ; saldo_tens[1]  ; 10.395 ; 10.288 ; 10.578 ; 10.479 ;
+; cambio_in[2] ; saldo_tens[2]  ; 10.411 ; 10.306 ; 10.592 ; 10.495 ;
+; cambio_in[2] ; saldo_tens[3]  ; 10.409 ; 10.304 ; 10.595 ; 10.498 ;
+; cambio_in[2] ; saldo_units[0] ; 11.491 ; 11.456 ; 12.039 ; 12.022 ;
+; cambio_in[2] ; saldo_units[1] ; 12.118 ; 12.152 ; 12.704 ; 12.730 ;
+; cambio_in[2] ; saldo_units[2] ; 10.807 ; 10.722 ; 11.393 ; 11.300 ;
+; cambio_in[2] ; saldo_units[3] ; 10.906 ; 10.850 ; 11.455 ; 11.361 ;
+; cambio_in[3] ; saldo_tens[0]  ; 13.279 ; 13.099 ; 13.274 ; 13.775 ;
+; cambio_in[3] ; saldo_tens[1]  ; 12.091 ; 11.992 ; 12.636 ; 12.529 ;
+; cambio_in[3] ; saldo_tens[2]  ; 12.105 ; 12.008 ; 12.652 ; 12.547 ;
+; cambio_in[3] ; saldo_tens[3]  ; 12.108 ; 12.011 ; 12.650 ; 12.545 ;
+; cambio_in[3] ; saldo_units[0] ; 13.532 ; 13.515 ; 13.584 ; 13.549 ;
+; cambio_in[3] ; saldo_units[1] ; 14.197 ; 14.223 ; 14.211 ; 14.245 ;
+; cambio_in[3] ; saldo_units[2] ; 12.886 ; 12.793 ; 12.900 ; 12.815 ;
+; cambio_in[3] ; saldo_units[3] ; 12.948 ; 12.854 ; 12.999 ; 12.943 ;
+; cambio_in[4] ; saldo_tens[0]  ; 14.174 ; 14.357 ; 14.576 ; 14.715 ;
+; cambio_in[4] ; saldo_tens[1]  ; 13.218 ; 13.111 ; 13.576 ; 13.469 ;
+; cambio_in[4] ; saldo_tens[2]  ; 13.234 ; 13.129 ; 13.592 ; 13.487 ;
+; cambio_in[4] ; saldo_tens[3]  ; 13.232 ; 13.127 ; 13.590 ; 13.485 ;
+; cambio_in[4] ; saldo_units[0] ; 14.830 ; 14.813 ; 15.211 ; 15.194 ;
+; cambio_in[4] ; saldo_units[1] ; 15.495 ; 15.521 ; 15.876 ; 15.902 ;
+; cambio_in[4] ; saldo_units[2] ; 14.184 ; 14.091 ; 14.565 ; 14.472 ;
+; cambio_in[4] ; saldo_units[3] ; 14.246 ; 14.152 ; 14.627 ; 14.533 ;
+; cambio_in[5] ; saldo_tens[0]  ; 15.923 ; 16.062 ; 16.173 ; 16.312 ;
+; cambio_in[5] ; saldo_tens[1]  ; 14.923 ; 14.816 ; 15.173 ; 15.066 ;
+; cambio_in[5] ; saldo_tens[2]  ; 14.939 ; 14.834 ; 15.189 ; 15.084 ;
+; cambio_in[5] ; saldo_tens[3]  ; 14.937 ; 14.832 ; 15.187 ; 15.082 ;
+; cambio_in[5] ; saldo_units[0] ; 16.755 ; 16.738 ; 16.861 ; 16.844 ;
+; cambio_in[5] ; saldo_units[1] ; 17.420 ; 17.446 ; 17.526 ; 17.552 ;
+; cambio_in[5] ; saldo_units[2] ; 16.109 ; 16.016 ; 16.215 ; 16.122 ;
+; cambio_in[5] ; saldo_units[3] ; 16.171 ; 16.077 ; 16.277 ; 16.183 ;
+; cambio_in[6] ; saldo_tens[0]  ; 15.779 ; 15.918 ; 15.997 ; 16.136 ;
+; cambio_in[6] ; saldo_tens[1]  ; 14.779 ; 14.672 ; 14.997 ; 14.890 ;
+; cambio_in[6] ; saldo_tens[2]  ; 14.795 ; 14.690 ; 15.013 ; 14.908 ;
+; cambio_in[6] ; saldo_tens[3]  ; 14.793 ; 14.688 ; 15.011 ; 14.906 ;
+; cambio_in[6] ; saldo_units[0] ; 16.611 ; 16.594 ; 16.685 ; 16.668 ;
+; cambio_in[6] ; saldo_units[1] ; 17.276 ; 17.302 ; 17.350 ; 17.376 ;
+; cambio_in[6] ; saldo_units[2] ; 15.965 ; 15.872 ; 16.039 ; 15.946 ;
+; cambio_in[6] ; saldo_units[3] ; 16.027 ; 15.933 ; 16.101 ; 16.007 ;
+; cambio_in[7] ; saldo_tens[0]  ; 16.064 ; 16.203 ; 16.329 ; 16.468 ;
+; cambio_in[7] ; saldo_tens[1]  ; 15.064 ; 14.957 ; 15.329 ; 15.222 ;
+; cambio_in[7] ; saldo_tens[2]  ; 15.080 ; 14.975 ; 15.345 ; 15.240 ;
+; cambio_in[7] ; saldo_tens[3]  ; 15.078 ; 14.973 ; 15.343 ; 15.238 ;
+; cambio_in[7] ; saldo_units[0] ; 16.896 ; 16.879 ; 17.017 ; 17.000 ;
+; cambio_in[7] ; saldo_units[1] ; 17.561 ; 17.587 ; 17.682 ; 17.708 ;
+; cambio_in[7] ; saldo_units[2] ; 16.250 ; 16.157 ; 16.371 ; 16.278 ;
+; cambio_in[7] ; saldo_units[3] ; 16.312 ; 16.218 ; 16.433 ; 16.339 ;
+; saldo_in[0]  ; saldo_units[0] ; 6.718  ;        ;        ; 7.110  ;
+; saldo_in[1]  ; saldo_tens[0]  ; 9.186  ;        ;        ; 9.514  ;
+; saldo_in[1]  ; saldo_units[0] ; 9.227  ; 9.210  ; 9.489  ; 9.454  ;
+; saldo_in[1]  ; saldo_units[1] ; 9.892  ; 9.918  ; 10.116 ; 10.150 ;
+; saldo_in[1]  ; saldo_units[2] ; 8.581  ; 8.488  ; 8.805  ; 8.720  ;
+; saldo_in[1]  ; saldo_units[3] ; 8.643  ; 8.549  ; 8.904  ; 8.848  ;
+; saldo_in[2]  ; saldo_tens[0]  ; 10.908 ; 11.425 ; 11.628 ; 11.304 ;
+; saldo_in[2]  ; saldo_tens[1]  ; 10.286 ; 10.179 ; 10.440 ; 10.341 ;
+; saldo_in[2]  ; saldo_tens[2]  ; 10.302 ; 10.197 ; 10.454 ; 10.357 ;
+; saldo_in[2]  ; saldo_tens[3]  ; 10.300 ; 10.195 ; 10.457 ; 10.360 ;
+; saldo_in[2]  ; saldo_units[0] ; 11.382 ; 11.347 ; 11.901 ; 11.884 ;
+; saldo_in[2]  ; saldo_units[1] ; 12.009 ; 12.043 ; 12.566 ; 12.592 ;
+; saldo_in[2]  ; saldo_units[2] ; 10.698 ; 10.613 ; 11.255 ; 11.162 ;
+; saldo_in[2]  ; saldo_units[3] ; 10.797 ; 10.741 ; 11.317 ; 11.223 ;
+; saldo_in[3]  ; saldo_tens[0]  ; 13.020 ; 12.840 ; 12.985 ; 13.486 ;
+; saldo_in[3]  ; saldo_tens[1]  ; 11.832 ; 11.733 ; 12.347 ; 12.240 ;
+; saldo_in[3]  ; saldo_tens[2]  ; 11.846 ; 11.749 ; 12.363 ; 12.258 ;
+; saldo_in[3]  ; saldo_tens[3]  ; 11.849 ; 11.752 ; 12.361 ; 12.256 ;
+; saldo_in[3]  ; saldo_units[0] ; 13.273 ; 13.256 ; 13.295 ; 13.260 ;
+; saldo_in[3]  ; saldo_units[1] ; 13.938 ; 13.964 ; 13.922 ; 13.956 ;
+; saldo_in[3]  ; saldo_units[2] ; 12.627 ; 12.534 ; 12.611 ; 12.526 ;
+; saldo_in[3]  ; saldo_units[3] ; 12.689 ; 12.595 ; 12.710 ; 12.654 ;
+; saldo_in[4]  ; saldo_tens[0]  ; 14.100 ; 14.283 ; 14.512 ; 14.651 ;
+; saldo_in[4]  ; saldo_tens[1]  ; 13.144 ; 13.037 ; 13.512 ; 13.405 ;
+; saldo_in[4]  ; saldo_tens[2]  ; 13.160 ; 13.055 ; 13.528 ; 13.423 ;
+; saldo_in[4]  ; saldo_tens[3]  ; 13.158 ; 13.053 ; 13.526 ; 13.421 ;
+; saldo_in[4]  ; saldo_units[0] ; 14.756 ; 14.739 ; 15.147 ; 15.130 ;
+; saldo_in[4]  ; saldo_units[1] ; 15.421 ; 15.447 ; 15.812 ; 15.838 ;
+; saldo_in[4]  ; saldo_units[2] ; 14.110 ; 14.017 ; 14.501 ; 14.408 ;
+; saldo_in[4]  ; saldo_units[3] ; 14.172 ; 14.078 ; 14.563 ; 14.469 ;
+; saldo_in[5]  ; saldo_tens[0]  ; 16.202 ; 16.341 ; 16.464 ; 16.603 ;
+; saldo_in[5]  ; saldo_tens[1]  ; 15.202 ; 15.095 ; 15.464 ; 15.357 ;
+; saldo_in[5]  ; saldo_tens[2]  ; 15.218 ; 15.113 ; 15.480 ; 15.375 ;
+; saldo_in[5]  ; saldo_tens[3]  ; 15.216 ; 15.111 ; 15.478 ; 15.373 ;
+; saldo_in[5]  ; saldo_units[0] ; 17.034 ; 17.017 ; 17.152 ; 17.135 ;
+; saldo_in[5]  ; saldo_units[1] ; 17.699 ; 17.725 ; 17.817 ; 17.843 ;
+; saldo_in[5]  ; saldo_units[2] ; 16.388 ; 16.295 ; 16.506 ; 16.413 ;
+; saldo_in[5]  ; saldo_units[3] ; 16.450 ; 16.356 ; 16.568 ; 16.474 ;
+; saldo_in[6]  ; saldo_tens[0]  ; 16.038 ; 16.177 ; 16.297 ; 16.436 ;
+; saldo_in[6]  ; saldo_tens[1]  ; 15.038 ; 14.931 ; 15.297 ; 15.190 ;
+; saldo_in[6]  ; saldo_tens[2]  ; 15.054 ; 14.949 ; 15.313 ; 15.208 ;
+; saldo_in[6]  ; saldo_tens[3]  ; 15.052 ; 14.947 ; 15.311 ; 15.206 ;
+; saldo_in[6]  ; saldo_units[0] ; 16.870 ; 16.853 ; 16.985 ; 16.968 ;
+; saldo_in[6]  ; saldo_units[1] ; 17.535 ; 17.561 ; 17.650 ; 17.676 ;
+; saldo_in[6]  ; saldo_units[2] ; 16.224 ; 16.131 ; 16.339 ; 16.246 ;
+; saldo_in[6]  ; saldo_units[3] ; 16.286 ; 16.192 ; 16.401 ; 16.307 ;
+; saldo_in[7]  ; saldo_tens[0]  ; 16.288 ; 16.427 ; 16.589 ; 16.728 ;
+; saldo_in[7]  ; saldo_tens[1]  ; 15.288 ; 15.181 ; 15.589 ; 15.482 ;
+; saldo_in[7]  ; saldo_tens[2]  ; 15.304 ; 15.199 ; 15.605 ; 15.500 ;
+; saldo_in[7]  ; saldo_tens[3]  ; 15.302 ; 15.197 ; 15.603 ; 15.498 ;
+; saldo_in[7]  ; saldo_units[0] ; 17.120 ; 17.103 ; 17.277 ; 17.260 ;
+; saldo_in[7]  ; saldo_units[1] ; 17.785 ; 17.811 ; 17.942 ; 17.968 ;
+; saldo_in[7]  ; saldo_units[2] ; 16.474 ; 16.381 ; 16.631 ; 16.538 ;
+; saldo_in[7]  ; saldo_units[3] ; 16.536 ; 16.442 ; 16.693 ; 16.599 ;
++--------------+----------------+--------+--------+--------+--------+
+
+
++---------------------------------------------------------------+
+; Minimum Propagation Delay                                     ;
++--------------+----------------+-------+-------+-------+-------+
+; Input Port   ; Output Port    ; RR    ; RF    ; FR    ; FF    ;
++--------------+----------------+-------+-------+-------+-------+
+; cambio_in[0] ; saldo_units[0] ; 6.348 ;       ;       ; 6.699 ;
+; cambio_in[1] ; saldo_tens[0]  ; 8.031 ;       ;       ; 8.373 ;
+; cambio_in[1] ; saldo_units[0] ; 8.256 ; 8.167 ; 8.581 ; 8.590 ;
+; cambio_in[1] ; saldo_units[1] ; 8.019 ; 8.619 ; 8.933 ; 8.454 ;
+; cambio_in[1] ; saldo_units[2] ; 7.488 ; 7.423 ; 7.834 ; 7.793 ;
+; cambio_in[1] ; saldo_units[3] ; 7.549 ; 7.509 ; 7.989 ; 7.925 ;
+; cambio_in[2] ; saldo_tens[0]  ; 8.527 ; 9.253 ; 9.551 ; 8.846 ;
+; cambio_in[2] ; saldo_tens[1]  ; 8.299 ; 8.579 ; 9.002 ; 8.572 ;
+; cambio_in[2] ; saldo_tens[2]  ; 9.062 ; 8.986 ; 9.365 ; 9.313 ;
+; cambio_in[2] ; saldo_tens[3]  ; 9.096 ; 9.031 ; 9.493 ; 9.404 ;
+; cambio_in[2] ; saldo_units[0] ; 8.627 ; 8.538 ; 8.934 ; 8.943 ;
+; cambio_in[2] ; saldo_units[1] ; 9.309 ; 9.338 ; 9.625 ; 9.660 ;
+; cambio_in[2] ; saldo_units[2] ; 7.158 ; 7.577 ; 8.006 ; 7.459 ;
+; cambio_in[2] ; saldo_units[3] ; 7.920 ; 7.880 ; 8.342 ; 8.278 ;
+; cambio_in[3] ; saldo_tens[0]  ; 9.049 ; 9.125 ; 9.524 ; 9.399 ;
+; cambio_in[3] ; saldo_tens[1]  ; 8.391 ; 8.671 ; 9.166 ; 8.736 ;
+; cambio_in[3] ; saldo_tens[2]  ; 8.118 ; 8.583 ; 9.047 ; 8.423 ;
+; cambio_in[3] ; saldo_tens[3]  ; 8.908 ; 8.843 ; 9.337 ; 9.248 ;
+; cambio_in[3] ; saldo_units[0] ; 8.947 ; 8.858 ; 9.250 ; 9.259 ;
+; cambio_in[3] ; saldo_units[1] ; 9.629 ; 9.658 ; 9.941 ; 9.976 ;
+; cambio_in[3] ; saldo_units[2] ; 8.191 ; 8.229 ; 8.630 ; 8.457 ;
+; cambio_in[3] ; saldo_units[3] ; 7.552 ; 7.653 ; 8.060 ; 7.843 ;
+; cambio_in[4] ; saldo_tens[0]  ; 8.476 ; 8.409 ; 8.817 ; 8.734 ;
+; cambio_in[4] ; saldo_tens[1]  ; 8.231 ; 8.221 ; 8.640 ; 8.513 ;
+; cambio_in[4] ; saldo_tens[2]  ; 8.047 ; 8.240 ; 8.656 ; 8.338 ;
+; cambio_in[4] ; saldo_tens[3]  ; 7.450 ; 7.850 ; 8.299 ; 7.739 ;
+; cambio_in[4] ; saldo_units[0] ; 9.026 ; 8.937 ; 9.240 ; 9.249 ;
+; cambio_in[4] ; saldo_units[1] ; 9.708 ; 9.737 ; 9.931 ; 9.966 ;
+; cambio_in[4] ; saldo_units[2] ; 8.344 ; 8.308 ; 8.620 ; 8.535 ;
+; cambio_in[4] ; saldo_units[3] ; 8.450 ; 8.369 ; 8.681 ; 8.596 ;
+; cambio_in[5] ; saldo_tens[0]  ; 7.755 ; 8.346 ; 8.745 ; 8.118 ;
+; cambio_in[5] ; saldo_tens[1]  ; 7.550 ; 7.830 ; 8.334 ; 7.904 ;
+; cambio_in[5] ; saldo_tens[2]  ; 7.712 ; 8.177 ; 8.584 ; 8.050 ;
+; cambio_in[5] ; saldo_tens[3]  ; 7.387 ; 7.787 ; 8.227 ; 7.667 ;
+; cambio_in[5] ; saldo_units[0] ; 7.449 ; 8.834 ; 9.180 ; 7.666 ;
+; cambio_in[5] ; saldo_units[1] ; 8.767 ; 9.367 ; 9.565 ; 9.086 ;
+; cambio_in[5] ; saldo_units[2] ; 8.080 ; 8.171 ; 8.466 ; 8.267 ;
+; cambio_in[5] ; saldo_units[3] ; 8.157 ; 8.084 ; 8.484 ; 8.439 ;
+; cambio_in[6] ; saldo_tens[0]  ; 7.616 ; 8.714 ; 9.043 ; 7.948 ;
+; cambio_in[6] ; saldo_tens[1]  ; 7.765 ; 8.045 ; 8.494 ; 8.064 ;
+; cambio_in[6] ; saldo_tens[2]  ; 7.707 ; 8.172 ; 8.640 ; 8.016 ;
+; cambio_in[6] ; saldo_tens[3]  ; 8.046 ; 8.432 ; 8.849 ; 8.289 ;
+; cambio_in[6] ; saldo_units[0] ; 7.310 ; 8.776 ; 9.043 ; 7.496 ;
+; cambio_in[6] ; saldo_units[1] ; 8.628 ; 9.228 ; 9.395 ; 8.916 ;
+; cambio_in[6] ; saldo_units[2] ; 7.941 ; 8.032 ; 8.296 ; 8.097 ;
+; cambio_in[6] ; saldo_units[3] ; 8.018 ; 7.945 ; 8.314 ; 8.269 ;
+; cambio_in[7] ; saldo_tens[0]  ; 7.848 ; 8.946 ; 9.312 ; 8.217 ;
+; cambio_in[7] ; saldo_tens[1]  ; 7.997 ; 8.277 ; 8.763 ; 8.333 ;
+; cambio_in[7] ; saldo_tens[2]  ; 7.939 ; 8.404 ; 8.909 ; 8.285 ;
+; cambio_in[7] ; saldo_tens[3]  ; 8.314 ; 8.664 ; 9.146 ; 8.586 ;
+; cambio_in[7] ; saldo_units[0] ; 7.542 ; 9.008 ; 9.312 ; 7.765 ;
+; cambio_in[7] ; saldo_units[1] ; 8.860 ; 9.460 ; 9.664 ; 9.185 ;
+; cambio_in[7] ; saldo_units[2] ; 8.173 ; 8.264 ; 8.565 ; 8.366 ;
+; cambio_in[7] ; saldo_units[3] ; 8.250 ; 8.177 ; 8.583 ; 8.538 ;
+; saldo_in[0]  ; saldo_units[0] ; 6.156 ;       ;       ; 6.503 ;
+; saldo_in[1]  ; saldo_tens[0]  ; 8.109 ;       ;       ; 8.437 ;
+; saldo_in[1]  ; saldo_units[0] ; 8.334 ; 8.245 ; 8.645 ; 8.654 ;
+; saldo_in[1]  ; saldo_units[1] ; 8.097 ; 8.697 ; 8.997 ; 8.518 ;
+; saldo_in[1]  ; saldo_units[2] ; 7.566 ; 7.501 ; 7.898 ; 7.857 ;
+; saldo_in[1]  ; saldo_units[3] ; 7.627 ; 7.587 ; 8.053 ; 7.989 ;
+; saldo_in[2]  ; saldo_tens[0]  ; 8.424 ; 9.150 ; 9.420 ; 8.715 ;
+; saldo_in[2]  ; saldo_tens[1]  ; 8.196 ; 8.476 ; 8.871 ; 8.441 ;
+; saldo_in[2]  ; saldo_tens[2]  ; 8.959 ; 8.883 ; 9.234 ; 9.182 ;
+; saldo_in[2]  ; saldo_tens[3]  ; 8.993 ; 8.928 ; 9.362 ; 9.273 ;
+; saldo_in[2]  ; saldo_units[0] ; 8.524 ; 8.435 ; 8.803 ; 8.812 ;
+; saldo_in[2]  ; saldo_units[1] ; 9.206 ; 9.235 ; 9.494 ; 9.529 ;
+; saldo_in[2]  ; saldo_units[2] ; 7.055 ; 7.474 ; 7.875 ; 7.328 ;
+; saldo_in[2]  ; saldo_units[3] ; 7.817 ; 7.777 ; 8.211 ; 8.147 ;
+; saldo_in[3]  ; saldo_tens[0]  ; 8.847 ; 8.923 ; 9.306 ; 9.181 ;
+; saldo_in[3]  ; saldo_tens[1]  ; 8.189 ; 8.469 ; 8.948 ; 8.518 ;
+; saldo_in[3]  ; saldo_tens[2]  ; 7.916 ; 8.381 ; 8.829 ; 8.205 ;
+; saldo_in[3]  ; saldo_tens[3]  ; 8.706 ; 8.641 ; 9.119 ; 9.030 ;
+; saldo_in[3]  ; saldo_units[0] ; 8.745 ; 8.656 ; 9.032 ; 9.041 ;
+; saldo_in[3]  ; saldo_units[1] ; 9.427 ; 9.456 ; 9.723 ; 9.758 ;
+; saldo_in[3]  ; saldo_units[2] ; 7.989 ; 8.027 ; 8.412 ; 8.239 ;
+; saldo_in[3]  ; saldo_units[3] ; 7.350 ; 7.451 ; 7.842 ; 7.625 ;
+; saldo_in[4]  ; saldo_tens[0]  ; 8.405 ; 8.338 ; 8.759 ; 8.676 ;
+; saldo_in[4]  ; saldo_tens[1]  ; 8.160 ; 8.150 ; 8.582 ; 8.455 ;
+; saldo_in[4]  ; saldo_tens[2]  ; 7.976 ; 8.169 ; 8.598 ; 8.280 ;
+; saldo_in[4]  ; saldo_tens[3]  ; 7.379 ; 7.779 ; 8.241 ; 7.681 ;
+; saldo_in[4]  ; saldo_units[0] ; 8.955 ; 8.866 ; 9.182 ; 9.191 ;
+; saldo_in[4]  ; saldo_units[1] ; 9.637 ; 9.666 ; 9.873 ; 9.908 ;
+; saldo_in[4]  ; saldo_units[2] ; 8.273 ; 8.237 ; 8.562 ; 8.477 ;
+; saldo_in[4]  ; saldo_units[3] ; 8.379 ; 8.298 ; 8.623 ; 8.538 ;
+; saldo_in[5]  ; saldo_tens[0]  ; 7.916 ; 8.432 ; 8.809 ; 8.221 ;
+; saldo_in[5]  ; saldo_tens[1]  ; 7.636 ; 7.916 ; 8.398 ; 7.968 ;
+; saldo_in[5]  ; saldo_tens[2]  ; 7.798 ; 8.263 ; 8.648 ; 8.114 ;
+; saldo_in[5]  ; saldo_tens[3]  ; 7.473 ; 7.873 ; 8.291 ; 7.731 ;
+; saldo_in[5]  ; saldo_units[0] ; 7.691 ; 8.657 ; 8.988 ; 7.903 ;
+; saldo_in[5]  ; saldo_units[1] ; 8.509 ; 9.109 ; 9.340 ; 8.861 ;
+; saldo_in[5]  ; saldo_units[2] ; 7.824 ; 7.913 ; 8.241 ; 8.043 ;
+; saldo_in[5]  ; saldo_units[3] ; 7.923 ; 7.850 ; 8.301 ; 8.256 ;
+; saldo_in[6]  ; saldo_tens[0]  ; 7.758 ; 8.363 ; 8.757 ; 8.061 ;
+; saldo_in[6]  ; saldo_tens[1]  ; 8.095 ; 8.175 ; 8.580 ; 8.358 ;
+; saldo_in[6]  ; saldo_tens[2]  ; 8.067 ; 8.194 ; 8.596 ; 8.350 ;
+; saldo_in[6]  ; saldo_tens[3]  ; 7.404 ; 7.804 ; 8.239 ; 7.679 ;
+; saldo_in[6]  ; saldo_units[0] ; 7.533 ; 8.452 ; 8.812 ; 7.743 ;
+; saldo_in[6]  ; saldo_units[1] ; 8.351 ; 8.951 ; 9.180 ; 8.701 ;
+; saldo_in[6]  ; saldo_units[2] ; 7.666 ; 7.755 ; 8.081 ; 7.883 ;
+; saldo_in[6]  ; saldo_units[3] ; 7.765 ; 7.692 ; 8.141 ; 8.096 ;
+; saldo_in[7]  ; saldo_tens[0]  ; 7.955 ; 8.605 ; 9.021 ; 8.271 ;
+; saldo_in[7]  ; saldo_tens[1]  ; 8.292 ; 8.417 ; 8.844 ; 8.568 ;
+; saldo_in[7]  ; saldo_tens[2]  ; 8.264 ; 8.436 ; 8.860 ; 8.560 ;
+; saldo_in[7]  ; saldo_tens[3]  ; 7.646 ; 8.046 ; 8.503 ; 7.943 ;
+; saldo_in[7]  ; saldo_units[0] ; 7.730 ; 8.694 ; 9.038 ; 7.953 ;
+; saldo_in[7]  ; saldo_units[1] ; 8.548 ; 9.148 ; 9.390 ; 8.911 ;
+; saldo_in[7]  ; saldo_units[2] ; 7.863 ; 7.952 ; 8.291 ; 8.093 ;
+; saldo_in[7]  ; saldo_units[3] ; 7.962 ; 7.889 ; 8.351 ; 8.306 ;
++--------------+----------------+-------+-------+-------+-------+
+
+
+---------------------------------------------
+; Slow 1200mV 0C Model Metastability Report ;
+---------------------------------------------
+No synchronizer chains to report.
+
+
++------------------------------------+
+; Fast 1200mV 0C Model Setup Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 0.635 ; 0.000              ;
++-------+-------+--------------------+
+
+
++-----------------------------------+
+; Fast 1200mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; clk   ; 0.201 ; 0.000             ;
++-------+-------+-------------------+
+
+
+-----------------------------------------
+; Fast 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Fast 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width Summary ;
++-------+--------+---------------------------------+
+; Clock ; Slack  ; End Point TNS                   ;
++-------+--------+---------------------------------+
+; clk   ; -3.000 ; -4.086                          ;
++-------+--------+---------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Setup: 'clk'                                                                             ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node      ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; 0.635 ; mostrar_cambio ; mostrar_cambio ; clk          ; clk         ; 1.000        ; -0.022     ; 0.350      ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Hold: 'clk'                                                                              ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node      ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; 0.201 ; mostrar_cambio ; mostrar_cambio ; clk          ; clk         ; 0.000        ; 0.022      ; 0.307      ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width: 'clk'                                                     ;
++--------+--------------+----------------+------------------+-------+------------+--------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target             ;
++--------+--------------+----------------+------------------+-------+------------+--------------------+
+; -3.000 ; 1.000        ; 4.000          ; Port Rate        ; clk   ; Rise       ; clk                ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; mostrar_cambio     ;
+; -0.086 ; 0.098        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; mostrar_cambio     ;
+; 0.093  ; 0.093        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; mostrar_cambio|clk ;
+; 0.118  ; 0.118        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~input|o        ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~input|i        ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~input|i        ;
+; 0.685  ; 0.901        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; mostrar_cambio     ;
+; 0.882  ; 0.882        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~input|o        ;
+; 0.906  ; 0.906        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; mostrar_cambio|clk ;
++--------+--------------+----------------+------------------+-------+------------+--------------------+
+
+
++-------------------------------------------------------------------------+
+; Setup Times                                                             ;
++-------------+------------+-------+-------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------+------------+-------+-------+------------+-----------------+
+; show_cambio ; clk        ; 1.031 ; 1.579 ; Rise       ; clk             ;
++-------------+------------+-------+-------+------------+-----------------+
+
+
++---------------------------------------------------------------------------+
+; Hold Times                                                                ;
++-------------+------------+--------+--------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------+------------+--------+--------+------------+-----------------+
+; show_cambio ; clk        ; -0.845 ; -1.381 ; Rise       ; clk             ;
++-------------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------------+
+; Clock to Output Times                                                         ;
++-----------------+------------+--------+--------+------------+-----------------+
+; Data Port       ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------------+------------+--------+--------+------------+-----------------+
+; saldo_tens[*]   ; clk        ; 9.688  ; 9.820  ; Rise       ; clk             ;
+;  saldo_tens[0]  ; clk        ; 9.688  ; 9.820  ; Rise       ; clk             ;
+;  saldo_tens[1]  ; clk        ; 9.088  ; 9.091  ; Rise       ; clk             ;
+;  saldo_tens[2]  ; clk        ; 9.104  ; 9.107  ; Rise       ; clk             ;
+;  saldo_tens[3]  ; clk        ; 9.101  ; 9.105  ; Rise       ; clk             ;
+; saldo_units[*]  ; clk        ; 10.706 ; 10.813 ; Rise       ; clk             ;
+;  saldo_units[0] ; clk        ; 10.229 ; 10.256 ; Rise       ; clk             ;
+;  saldo_units[1] ; clk        ; 10.706 ; 10.813 ; Rise       ; clk             ;
+;  saldo_units[2] ; clk        ; 9.752  ; 9.760  ; Rise       ; clk             ;
+;  saldo_units[3] ; clk        ; 9.810  ; 9.817  ; Rise       ; clk             ;
++-----------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                               ;
++-----------------+------------+-------+-------+------------+-----------------+
+; Data Port       ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------------+------------+-------+-------+------------+-----------------+
+; saldo_tens[*]   ; clk        ; 4.209 ; 4.245 ; Rise       ; clk             ;
+;  saldo_tens[0]  ; clk        ; 4.441 ; 4.429 ; Rise       ; clk             ;
+;  saldo_tens[1]  ; clk        ; 4.318 ; 4.358 ; Rise       ; clk             ;
+;  saldo_tens[2]  ; clk        ; 4.401 ; 4.462 ; Rise       ; clk             ;
+;  saldo_tens[3]  ; clk        ; 4.209 ; 4.245 ; Rise       ; clk             ;
+; saldo_units[*]  ; clk        ; 3.205 ; 3.260 ; Rise       ; clk             ;
+;  saldo_units[0] ; clk        ; 3.205 ; 3.260 ; Rise       ; clk             ;
+;  saldo_units[1] ; clk        ; 4.557 ; 4.743 ; Rise       ; clk             ;
+;  saldo_units[2] ; clk        ; 3.789 ; 3.882 ; Rise       ; clk             ;
+;  saldo_units[3] ; clk        ; 4.084 ; 4.177 ; Rise       ; clk             ;
++-----------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Propagation Delay                                                 ;
++--------------+----------------+--------+--------+--------+--------+
+; Input Port   ; Output Port    ; RR     ; RF     ; FR     ; FF     ;
++--------------+----------------+--------+--------+--------+--------+
+; cambio_in[0] ; saldo_units[0] ; 4.369  ;        ;        ; 5.010  ;
+; cambio_in[1] ; saldo_tens[0]  ; 5.664  ;        ;        ; 6.312  ;
+; cambio_in[1] ; saldo_units[0] ; 5.769  ; 5.796  ; 6.300  ; 6.309  ;
+; cambio_in[1] ; saldo_units[1] ; 6.246  ; 6.353  ; 6.802  ; 6.916  ;
+; cambio_in[1] ; saldo_units[2] ; 5.292  ; 5.300  ; 5.848  ; 5.863  ;
+; cambio_in[1] ; saldo_units[3] ; 5.350  ; 5.357  ; 5.906  ; 5.954  ;
+; cambio_in[2] ; saldo_tens[0]  ; 6.861  ; 7.233  ; 7.687  ; 7.608  ;
+; cambio_in[2] ; saldo_tens[1]  ; 6.501  ; 6.504  ; 6.970  ; 6.980  ;
+; cambio_in[2] ; saldo_tens[2]  ; 6.517  ; 6.520  ; 6.985  ; 6.995  ;
+; cambio_in[2] ; saldo_tens[3]  ; 6.514  ; 6.518  ; 6.983  ; 6.994  ;
+; cambio_in[2] ; saldo_units[0] ; 7.226  ; 7.235  ; 7.925  ; 7.952  ;
+; cambio_in[2] ; saldo_units[1] ; 7.728  ; 7.842  ; 8.402  ; 8.509  ;
+; cambio_in[2] ; saldo_units[2] ; 6.774  ; 6.789  ; 7.448  ; 7.456  ;
+; cambio_in[2] ; saldo_units[3] ; 6.832  ; 6.880  ; 7.506  ; 7.513  ;
+; cambio_in[3] ; saldo_tens[0]  ; 8.223  ; 8.215  ; 8.628  ; 9.000  ;
+; cambio_in[3] ; saldo_tens[1]  ; 7.506  ; 7.516  ; 8.268  ; 8.271  ;
+; cambio_in[3] ; saldo_tens[2]  ; 7.521  ; 7.531  ; 8.284  ; 8.287  ;
+; cambio_in[3] ; saldo_tens[3]  ; 7.519  ; 7.530  ; 8.281  ; 8.285  ;
+; cambio_in[3] ; saldo_units[0] ; 8.503  ; 8.530  ; 8.909  ; 8.918  ;
+; cambio_in[3] ; saldo_units[1] ; 8.980  ; 9.087  ; 9.411  ; 9.525  ;
+; cambio_in[3] ; saldo_units[2] ; 8.026  ; 8.034  ; 8.457  ; 8.472  ;
+; cambio_in[3] ; saldo_units[3] ; 8.084  ; 8.091  ; 8.515  ; 8.563  ;
+; cambio_in[4] ; saldo_tens[0]  ; 8.845  ; 9.002  ; 9.417  ; 9.549  ;
+; cambio_in[4] ; saldo_tens[1]  ; 8.270  ; 8.273  ; 8.817  ; 8.820  ;
+; cambio_in[4] ; saldo_tens[2]  ; 8.286  ; 8.289  ; 8.833  ; 8.836  ;
+; cambio_in[4] ; saldo_tens[3]  ; 8.283  ; 8.287  ; 8.830  ; 8.834  ;
+; cambio_in[4] ; saldo_units[0] ; 9.322  ; 9.349  ; 9.958  ; 9.985  ;
+; cambio_in[4] ; saldo_units[1] ; 9.799  ; 9.906  ; 10.435 ; 10.542 ;
+; cambio_in[4] ; saldo_units[2] ; 8.845  ; 8.853  ; 9.481  ; 9.489  ;
+; cambio_in[4] ; saldo_units[3] ; 8.903  ; 8.910  ; 9.539  ; 9.546  ;
+; cambio_in[5] ; saldo_tens[0]  ; 9.827  ; 9.959  ; 10.464 ; 10.596 ;
+; cambio_in[5] ; saldo_tens[1]  ; 9.227  ; 9.230  ; 9.864  ; 9.867  ;
+; cambio_in[5] ; saldo_tens[2]  ; 9.243  ; 9.246  ; 9.880  ; 9.883  ;
+; cambio_in[5] ; saldo_tens[3]  ; 9.240  ; 9.244  ; 9.877  ; 9.881  ;
+; cambio_in[5] ; saldo_units[0] ; 10.506 ; 10.533 ; 11.005 ; 11.032 ;
+; cambio_in[5] ; saldo_units[1] ; 10.983 ; 11.090 ; 11.482 ; 11.589 ;
+; cambio_in[5] ; saldo_units[2] ; 10.029 ; 10.037 ; 10.528 ; 10.536 ;
+; cambio_in[5] ; saldo_units[3] ; 10.087 ; 10.094 ; 10.586 ; 10.593 ;
+; cambio_in[6] ; saldo_tens[0]  ; 9.725  ; 9.857  ; 10.346 ; 10.478 ;
+; cambio_in[6] ; saldo_tens[1]  ; 9.125  ; 9.128  ; 9.746  ; 9.749  ;
+; cambio_in[6] ; saldo_tens[2]  ; 9.141  ; 9.144  ; 9.762  ; 9.765  ;
+; cambio_in[6] ; saldo_tens[3]  ; 9.138  ; 9.142  ; 9.759  ; 9.763  ;
+; cambio_in[6] ; saldo_units[0] ; 10.404 ; 10.431 ; 10.887 ; 10.914 ;
+; cambio_in[6] ; saldo_units[1] ; 10.881 ; 10.988 ; 11.364 ; 11.471 ;
+; cambio_in[6] ; saldo_units[2] ; 9.927  ; 9.935  ; 10.410 ; 10.418 ;
+; cambio_in[6] ; saldo_units[3] ; 9.985  ; 9.992  ; 10.468 ; 10.475 ;
+; cambio_in[7] ; saldo_tens[0]  ; 9.916  ; 10.048 ; 10.573 ; 10.705 ;
+; cambio_in[7] ; saldo_tens[1]  ; 9.316  ; 9.319  ; 9.973  ; 9.976  ;
+; cambio_in[7] ; saldo_tens[2]  ; 9.332  ; 9.335  ; 9.989  ; 9.992  ;
+; cambio_in[7] ; saldo_tens[3]  ; 9.329  ; 9.333  ; 9.986  ; 9.990  ;
+; cambio_in[7] ; saldo_units[0] ; 10.595 ; 10.622 ; 11.114 ; 11.141 ;
+; cambio_in[7] ; saldo_units[1] ; 11.072 ; 11.179 ; 11.591 ; 11.698 ;
+; cambio_in[7] ; saldo_units[2] ; 10.118 ; 10.126 ; 10.637 ; 10.645 ;
+; cambio_in[7] ; saldo_units[3] ; 10.176 ; 10.183 ; 10.695 ; 10.702 ;
+; saldo_in[0]  ; saldo_units[0] ; 4.249  ;        ;        ; 4.886  ;
+; saldo_in[1]  ; saldo_tens[0]  ; 5.717  ;        ;        ; 6.380  ;
+; saldo_in[1]  ; saldo_units[0] ; 5.822  ; 5.849  ; 6.368  ; 6.377  ;
+; saldo_in[1]  ; saldo_units[1] ; 6.299  ; 6.406  ; 6.870  ; 6.984  ;
+; saldo_in[1]  ; saldo_units[2] ; 5.345  ; 5.353  ; 5.916  ; 5.931  ;
+; saldo_in[1]  ; saldo_units[3] ; 5.403  ; 5.410  ; 5.974  ; 6.022  ;
+; saldo_in[2]  ; saldo_tens[0]  ; 6.788  ; 7.160  ; 7.608  ; 7.529  ;
+; saldo_in[2]  ; saldo_tens[1]  ; 6.428  ; 6.431  ; 6.891  ; 6.901  ;
+; saldo_in[2]  ; saldo_tens[2]  ; 6.444  ; 6.447  ; 6.906  ; 6.916  ;
+; saldo_in[2]  ; saldo_tens[3]  ; 6.441  ; 6.445  ; 6.904  ; 6.915  ;
+; saldo_in[2]  ; saldo_units[0] ; 7.153  ; 7.162  ; 7.846  ; 7.873  ;
+; saldo_in[2]  ; saldo_units[1] ; 7.655  ; 7.769  ; 8.323  ; 8.430  ;
+; saldo_in[2]  ; saldo_units[2] ; 6.701  ; 6.716  ; 7.369  ; 7.377  ;
+; saldo_in[2]  ; saldo_units[3] ; 6.759  ; 6.807  ; 7.427  ; 7.434  ;
+; saldo_in[3]  ; saldo_tens[0]  ; 8.051  ; 8.043  ; 8.440  ; 8.812  ;
+; saldo_in[3]  ; saldo_tens[1]  ; 7.334  ; 7.344  ; 8.080  ; 8.083  ;
+; saldo_in[3]  ; saldo_tens[2]  ; 7.349  ; 7.359  ; 8.096  ; 8.099  ;
+; saldo_in[3]  ; saldo_tens[3]  ; 7.347  ; 7.358  ; 8.093  ; 8.097  ;
+; saldo_in[3]  ; saldo_units[0] ; 8.331  ; 8.358  ; 8.721  ; 8.730  ;
+; saldo_in[3]  ; saldo_units[1] ; 8.808  ; 8.915  ; 9.223  ; 9.337  ;
+; saldo_in[3]  ; saldo_units[2] ; 7.854  ; 7.862  ; 8.269  ; 8.284  ;
+; saldo_in[3]  ; saldo_units[3] ; 7.912  ; 7.919  ; 8.327  ; 8.375  ;
+; saldo_in[4]  ; saldo_tens[0]  ; 8.790  ; 8.947  ; 9.365  ; 9.497  ;
+; saldo_in[4]  ; saldo_tens[1]  ; 8.215  ; 8.218  ; 8.765  ; 8.768  ;
+; saldo_in[4]  ; saldo_tens[2]  ; 8.231  ; 8.234  ; 8.781  ; 8.784  ;
+; saldo_in[4]  ; saldo_tens[3]  ; 8.228  ; 8.232  ; 8.778  ; 8.782  ;
+; saldo_in[4]  ; saldo_units[0] ; 9.267  ; 9.294  ; 9.906  ; 9.933  ;
+; saldo_in[4]  ; saldo_units[1] ; 9.744  ; 9.851  ; 10.383 ; 10.490 ;
+; saldo_in[4]  ; saldo_units[2] ; 8.790  ; 8.798  ; 9.429  ; 9.437  ;
+; saldo_in[4]  ; saldo_units[3] ; 8.848  ; 8.855  ; 9.487  ; 9.494  ;
+; saldo_in[5]  ; saldo_tens[0]  ; 10.000 ; 10.132 ; 10.646 ; 10.778 ;
+; saldo_in[5]  ; saldo_tens[1]  ; 9.400  ; 9.403  ; 10.046 ; 10.049 ;
+; saldo_in[5]  ; saldo_tens[2]  ; 9.416  ; 9.419  ; 10.062 ; 10.065 ;
+; saldo_in[5]  ; saldo_tens[3]  ; 9.413  ; 9.417  ; 10.059 ; 10.063 ;
+; saldo_in[5]  ; saldo_units[0] ; 10.679 ; 10.706 ; 11.187 ; 11.214 ;
+; saldo_in[5]  ; saldo_units[1] ; 11.156 ; 11.263 ; 11.664 ; 11.771 ;
+; saldo_in[5]  ; saldo_units[2] ; 10.202 ; 10.210 ; 10.710 ; 10.718 ;
+; saldo_in[5]  ; saldo_units[3] ; 10.260 ; 10.267 ; 10.768 ; 10.775 ;
+; saldo_in[6]  ; saldo_tens[0]  ; 9.894  ; 10.026 ; 10.541 ; 10.673 ;
+; saldo_in[6]  ; saldo_tens[1]  ; 9.294  ; 9.297  ; 9.941  ; 9.944  ;
+; saldo_in[6]  ; saldo_tens[2]  ; 9.310  ; 9.313  ; 9.957  ; 9.960  ;
+; saldo_in[6]  ; saldo_tens[3]  ; 9.307  ; 9.311  ; 9.954  ; 9.958  ;
+; saldo_in[6]  ; saldo_units[0] ; 10.573 ; 10.600 ; 11.082 ; 11.109 ;
+; saldo_in[6]  ; saldo_units[1] ; 11.050 ; 11.157 ; 11.559 ; 11.666 ;
+; saldo_in[6]  ; saldo_units[2] ; 10.096 ; 10.104 ; 10.605 ; 10.613 ;
+; saldo_in[6]  ; saldo_units[3] ; 10.154 ; 10.161 ; 10.663 ; 10.670 ;
+; saldo_in[7]  ; saldo_tens[0]  ; 10.070 ; 10.202 ; 10.741 ; 10.873 ;
+; saldo_in[7]  ; saldo_tens[1]  ; 9.470  ; 9.473  ; 10.141 ; 10.144 ;
+; saldo_in[7]  ; saldo_tens[2]  ; 9.486  ; 9.489  ; 10.157 ; 10.160 ;
+; saldo_in[7]  ; saldo_tens[3]  ; 9.483  ; 9.487  ; 10.154 ; 10.158 ;
+; saldo_in[7]  ; saldo_units[0] ; 10.749 ; 10.776 ; 11.282 ; 11.309 ;
+; saldo_in[7]  ; saldo_units[1] ; 11.226 ; 11.333 ; 11.759 ; 11.866 ;
+; saldo_in[7]  ; saldo_units[2] ; 10.272 ; 10.280 ; 10.805 ; 10.813 ;
+; saldo_in[7]  ; saldo_units[3] ; 10.330 ; 10.337 ; 10.863 ; 10.870 ;
++--------------+----------------+--------+--------+--------+--------+
+
+
++---------------------------------------------------------------+
+; Minimum Propagation Delay                                     ;
++--------------+----------------+-------+-------+-------+-------+
+; Input Port   ; Output Port    ; RR    ; RF    ; FR    ; FF    ;
++--------------+----------------+-------+-------+-------+-------+
+; cambio_in[0] ; saldo_units[0] ; 4.040 ;       ;       ; 4.656 ;
+; cambio_in[1] ; saldo_tens[0]  ; 5.038 ;       ;       ; 5.660 ;
+; cambio_in[1] ; saldo_units[0] ; 5.234 ; 5.212 ; 5.775 ; 5.812 ;
+; cambio_in[1] ; saldo_units[1] ; 5.139 ; 5.587 ; 6.083 ; 5.885 ;
+; cambio_in[1] ; saldo_units[2] ; 4.649 ; 4.684 ; 5.263 ; 5.313 ;
+; cambio_in[1] ; saldo_units[3] ; 4.708 ; 4.759 ; 5.382 ; 5.418 ;
+; cambio_in[2] ; saldo_tens[0]  ; 5.334 ; 5.792 ; 6.372 ; 5.971 ;
+; cambio_in[2] ; saldo_tens[1]  ; 5.174 ; 5.409 ; 5.993 ; 5.800 ;
+; cambio_in[2] ; saldo_tens[2]  ; 5.647 ; 5.679 ; 6.220 ; 6.267 ;
+; cambio_in[2] ; saldo_tens[3]  ; 5.654 ; 5.711 ; 6.287 ; 6.329 ;
+; cambio_in[2] ; saldo_units[0] ; 5.446 ; 5.424 ; 5.995 ; 6.032 ;
+; cambio_in[2] ; saldo_units[1] ; 5.933 ; 6.040 ; 6.535 ; 6.649 ;
+; cambio_in[2] ; saldo_units[2] ; 4.443 ; 4.759 ; 5.372 ; 5.105 ;
+; cambio_in[2] ; saldo_units[3] ; 4.920 ; 4.971 ; 5.602 ; 5.638 ;
+; cambio_in[3] ; saldo_tens[0]  ; 5.636 ; 5.729 ; 6.327 ; 6.329 ;
+; cambio_in[3] ; saldo_tens[1]  ; 5.248 ; 5.483 ; 6.084 ; 5.891 ;
+; cambio_in[3] ; saldo_tens[2]  ; 5.066 ; 5.429 ; 6.010 ; 5.700 ;
+; cambio_in[3] ; saldo_tens[3]  ; 5.541 ; 5.598 ; 6.173 ; 6.215 ;
+; cambio_in[3] ; saldo_units[0] ; 5.626 ; 5.604 ; 6.228 ; 6.265 ;
+; cambio_in[3] ; saldo_units[1] ; 6.113 ; 6.220 ; 6.768 ; 6.882 ;
+; cambio_in[3] ; saldo_units[2] ; 5.126 ; 5.168 ; 5.815 ; 5.737 ;
+; cambio_in[3] ; saldo_units[3] ; 4.688 ; 4.861 ; 5.398 ; 5.393 ;
+; cambio_in[4] ; saldo_tens[0]  ; 5.277 ; 5.371 ; 5.892 ; 5.910 ;
+; cambio_in[4] ; saldo_tens[1]  ; 5.121 ; 5.246 ; 5.772 ; 5.756 ;
+; cambio_in[4] ; saldo_tens[2]  ; 5.015 ; 5.262 ; 5.787 ; 5.651 ;
+; cambio_in[4] ; saldo_tens[3]  ; 4.679 ; 4.989 ; 5.548 ; 5.291 ;
+; cambio_in[4] ; saldo_units[0] ; 5.652 ; 5.630 ; 6.240 ; 6.277 ;
+; cambio_in[4] ; saldo_units[1] ; 6.139 ; 6.246 ; 6.780 ; 6.894 ;
+; cambio_in[4] ; saldo_units[2] ; 5.187 ; 5.194 ; 5.827 ; 5.841 ;
+; cambio_in[4] ; saldo_units[3] ; 5.244 ; 5.251 ; 5.881 ; 5.895 ;
+; cambio_in[5] ; saldo_tens[0]  ; 4.891 ; 5.328 ; 5.840 ; 5.506 ;
+; cambio_in[5] ; saldo_tens[1]  ; 4.745 ; 4.980 ; 5.545 ; 5.352 ;
+; cambio_in[5] ; saldo_tens[2]  ; 4.828 ; 5.191 ; 5.735 ; 5.456 ;
+; cambio_in[5] ; saldo_tens[3]  ; 4.636 ; 4.946 ; 5.496 ; 5.239 ;
+; cambio_in[5] ; saldo_units[0] ; 4.658 ; 5.569 ; 6.195 ; 5.330 ;
+; cambio_in[5] ; saldo_units[1] ; 5.562 ; 6.010 ; 6.552 ; 6.354 ;
+; cambio_in[5] ; saldo_units[2] ; 4.960 ; 5.107 ; 5.732 ; 5.686 ;
+; cambio_in[5] ; saldo_units[3] ; 5.042 ; 5.106 ; 5.687 ; 5.780 ;
+; cambio_in[6] ; saldo_tens[0]  ; 4.791 ; 5.468 ; 6.031 ; 5.392 ;
+; cambio_in[6] ; saldo_tens[1]  ; 4.850 ; 5.085 ; 5.652 ; 5.459 ;
+; cambio_in[6] ; saldo_tens[2]  ; 4.817 ; 5.180 ; 5.737 ; 5.427 ;
+; cambio_in[6] ; saldo_tens[3]  ; 4.980 ; 5.290 ; 5.888 ; 5.631 ;
+; cambio_in[6] ; saldo_units[0] ; 4.558 ; 5.535 ; 6.130 ; 5.216 ;
+; cambio_in[6] ; saldo_units[1] ; 5.462 ; 5.910 ; 6.438 ; 6.240 ;
+; cambio_in[6] ; saldo_units[2] ; 4.860 ; 5.007 ; 5.618 ; 5.572 ;
+; cambio_in[6] ; saldo_units[3] ; 4.942 ; 5.006 ; 5.573 ; 5.666 ;
+; cambio_in[7] ; saldo_tens[0]  ; 4.948 ; 5.625 ; 6.220 ; 5.581 ;
+; cambio_in[7] ; saldo_tens[1]  ; 5.007 ; 5.242 ; 5.841 ; 5.648 ;
+; cambio_in[7] ; saldo_tens[2]  ; 4.974 ; 5.337 ; 5.926 ; 5.616 ;
+; cambio_in[7] ; saldo_tens[3]  ; 5.160 ; 5.470 ; 6.089 ; 5.839 ;
+; cambio_in[7] ; saldo_units[0] ; 4.715 ; 5.692 ; 6.319 ; 5.405 ;
+; cambio_in[7] ; saldo_units[1] ; 5.619 ; 6.067 ; 6.627 ; 6.429 ;
+; cambio_in[7] ; saldo_units[2] ; 5.017 ; 5.164 ; 5.807 ; 5.761 ;
+; cambio_in[7] ; saldo_units[3] ; 5.099 ; 5.163 ; 5.762 ; 5.855 ;
+; saldo_in[0]  ; saldo_units[0] ; 3.909 ;       ;       ; 4.506 ;
+; saldo_in[1]  ; saldo_tens[0]  ; 5.088 ;       ;       ; 5.723 ;
+; saldo_in[1]  ; saldo_units[0] ; 5.284 ; 5.262 ; 5.838 ; 5.875 ;
+; saldo_in[1]  ; saldo_units[1] ; 5.189 ; 5.637 ; 6.146 ; 5.948 ;
+; saldo_in[1]  ; saldo_units[2] ; 4.699 ; 4.734 ; 5.326 ; 5.376 ;
+; saldo_in[1]  ; saldo_units[3] ; 4.758 ; 4.809 ; 5.445 ; 5.481 ;
+; saldo_in[2]  ; saldo_tens[0]  ; 5.263 ; 5.721 ; 6.297 ; 5.896 ;
+; saldo_in[2]  ; saldo_tens[1]  ; 5.103 ; 5.338 ; 5.918 ; 5.725 ;
+; saldo_in[2]  ; saldo_tens[2]  ; 5.576 ; 5.608 ; 6.145 ; 6.192 ;
+; saldo_in[2]  ; saldo_tens[3]  ; 5.583 ; 5.640 ; 6.212 ; 6.254 ;
+; saldo_in[2]  ; saldo_units[0] ; 5.375 ; 5.353 ; 5.920 ; 5.957 ;
+; saldo_in[2]  ; saldo_units[1] ; 5.862 ; 5.969 ; 6.460 ; 6.574 ;
+; saldo_in[2]  ; saldo_units[2] ; 4.372 ; 4.688 ; 5.297 ; 5.030 ;
+; saldo_in[2]  ; saldo_units[3] ; 4.849 ; 4.900 ; 5.527 ; 5.563 ;
+; saldo_in[3]  ; saldo_tens[0]  ; 5.497 ; 5.590 ; 6.180 ; 6.182 ;
+; saldo_in[3]  ; saldo_tens[1]  ; 5.109 ; 5.344 ; 5.937 ; 5.744 ;
+; saldo_in[3]  ; saldo_tens[2]  ; 4.927 ; 5.290 ; 5.863 ; 5.553 ;
+; saldo_in[3]  ; saldo_tens[3]  ; 5.402 ; 5.459 ; 6.026 ; 6.068 ;
+; saldo_in[3]  ; saldo_units[0] ; 5.487 ; 5.465 ; 6.081 ; 6.118 ;
+; saldo_in[3]  ; saldo_units[1] ; 5.974 ; 6.081 ; 6.621 ; 6.735 ;
+; saldo_in[3]  ; saldo_units[2] ; 4.987 ; 5.029 ; 5.668 ; 5.590 ;
+; saldo_in[3]  ; saldo_units[3] ; 4.549 ; 4.722 ; 5.251 ; 5.246 ;
+; saldo_in[4]  ; saldo_tens[0]  ; 5.224 ; 5.318 ; 5.843 ; 5.861 ;
+; saldo_in[4]  ; saldo_tens[1]  ; 5.068 ; 5.193 ; 5.723 ; 5.707 ;
+; saldo_in[4]  ; saldo_tens[2]  ; 4.962 ; 5.209 ; 5.738 ; 5.602 ;
+; saldo_in[4]  ; saldo_tens[3]  ; 4.626 ; 4.936 ; 5.499 ; 5.242 ;
+; saldo_in[4]  ; saldo_units[0] ; 5.599 ; 5.577 ; 6.191 ; 6.228 ;
+; saldo_in[4]  ; saldo_units[1] ; 6.086 ; 6.193 ; 6.731 ; 6.845 ;
+; saldo_in[4]  ; saldo_units[2] ; 5.134 ; 5.141 ; 5.778 ; 5.792 ;
+; saldo_in[4]  ; saldo_units[3] ; 5.191 ; 5.198 ; 5.832 ; 5.846 ;
+; saldo_in[5]  ; saldo_tens[0]  ; 4.975 ; 5.374 ; 5.872 ; 5.579 ;
+; saldo_in[5]  ; saldo_tens[1]  ; 4.791 ; 5.026 ; 5.577 ; 5.384 ;
+; saldo_in[5]  ; saldo_tens[2]  ; 4.874 ; 5.237 ; 5.767 ; 5.488 ;
+; saldo_in[5]  ; saldo_tens[3]  ; 4.682 ; 4.992 ; 5.528 ; 5.271 ;
+; saldo_in[5]  ; saldo_units[0] ; 4.810 ; 5.481 ; 6.063 ; 5.479 ;
+; saldo_in[5]  ; saldo_units[1] ; 5.408 ; 5.856 ; 6.371 ; 6.173 ;
+; saldo_in[5]  ; saldo_units[2] ; 4.806 ; 4.953 ; 5.551 ; 5.504 ;
+; saldo_in[5]  ; saldo_units[3] ; 4.914 ; 4.978 ; 5.537 ; 5.630 ;
+; saldo_in[6]  ; saldo_tens[0]  ; 4.872 ; 5.318 ; 5.845 ; 5.478 ;
+; saldo_in[6]  ; saldo_tens[1]  ; 5.043 ; 5.193 ; 5.725 ; 5.661 ;
+; saldo_in[6]  ; saldo_tens[2]  ; 5.019 ; 5.209 ; 5.740 ; 5.653 ;
+; saldo_in[6]  ; saldo_tens[3]  ; 4.626 ; 4.936 ; 5.501 ; 5.244 ;
+; saldo_in[6]  ; saldo_units[0] ; 4.707 ; 5.328 ; 5.939 ; 5.378 ;
+; saldo_in[6]  ; saldo_units[1] ; 5.305 ; 5.753 ; 6.270 ; 6.072 ;
+; saldo_in[6]  ; saldo_units[2] ; 4.703 ; 4.850 ; 5.450 ; 5.403 ;
+; saldo_in[6]  ; saldo_units[3] ; 4.811 ; 4.875 ; 5.436 ; 5.529 ;
+; saldo_in[7]  ; saldo_tens[0]  ; 5.015 ; 5.489 ; 6.024 ; 5.625 ;
+; saldo_in[7]  ; saldo_tens[1]  ; 5.186 ; 5.364 ; 5.904 ; 5.808 ;
+; saldo_in[7]  ; saldo_tens[2]  ; 5.164 ; 5.380 ; 5.919 ; 5.800 ;
+; saldo_in[7]  ; saldo_tens[3]  ; 4.797 ; 5.107 ; 5.680 ; 5.423 ;
+; saldo_in[7]  ; saldo_units[0] ; 4.850 ; 5.499 ; 6.109 ; 5.525 ;
+; saldo_in[7]  ; saldo_units[1] ; 5.448 ; 5.896 ; 6.417 ; 6.219 ;
+; saldo_in[7]  ; saldo_units[2] ; 4.846 ; 4.993 ; 5.597 ; 5.550 ;
+; saldo_in[7]  ; saldo_units[3] ; 4.954 ; 5.018 ; 5.583 ; 5.676 ;
++--------------+----------------+-------+-------+-------+-------+
+
+
+---------------------------------------------
+; Fast 1200mV 0C Model Metastability Report ;
+---------------------------------------------
+No synchronizer chains to report.
+
+
++-----------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                         ;
++------------------+-------+-------+----------+---------+---------------------+
+; Clock            ; Setup ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+-------+-------+----------+---------+---------------------+
+; Worst-case Slack ; 0.340 ; 0.201 ; N/A      ; N/A     ; -3.000              ;
+;  clk             ; 0.340 ; 0.201 ; N/A      ; N/A     ; -3.000              ;
+; Design-wide TNS  ; 0.0   ; 0.0   ; 0.0      ; 0.0     ; -4.086              ;
+;  clk             ; 0.000 ; 0.000 ; N/A      ; N/A     ; -4.086              ;
++------------------+-------+-------+----------+---------+---------------------+
+
+
++-------------------------------------------------------------------------+
+; Setup Times                                                             ;
++-------------+------------+-------+-------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------+------------+-------+-------+------------+-----------------+
+; show_cambio ; clk        ; 1.691 ; 2.098 ; Rise       ; clk             ;
++-------------+------------+-------+-------+------------+-----------------+
+
+
++---------------------------------------------------------------------------+
+; Hold Times                                                                ;
++-------------+------------+--------+--------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------+------------+--------+--------+------------+-----------------+
+; show_cambio ; clk        ; -0.845 ; -1.381 ; Rise       ; clk             ;
++-------------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------------+
+; Clock to Output Times                                                         ;
++-----------------+------------+--------+--------+------------+-----------------+
+; Data Port       ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------------+------------+--------+--------+------------+-----------------+
+; saldo_tens[*]   ; clk        ; 17.161 ; 17.334 ; Rise       ; clk             ;
+;  saldo_tens[0]  ; clk        ; 17.161 ; 17.334 ; Rise       ; clk             ;
+;  saldo_tens[1]  ; clk        ; 16.076 ; 15.988 ; Rise       ; clk             ;
+;  saldo_tens[2]  ; clk        ; 16.094 ; 16.008 ; Rise       ; clk             ;
+;  saldo_tens[3]  ; clk        ; 16.092 ; 16.005 ; Rise       ; clk             ;
+; saldo_units[*]  ; clk        ; 18.745 ; 18.789 ; Rise       ; clk             ;
+;  saldo_units[0] ; clk        ; 18.132 ; 18.146 ; Rise       ; clk             ;
+;  saldo_units[1] ; clk        ; 18.745 ; 18.789 ; Rise       ; clk             ;
+;  saldo_units[2] ; clk        ; 17.437 ; 17.360 ; Rise       ; clk             ;
+;  saldo_units[3] ; clk        ; 17.497 ; 17.420 ; Rise       ; clk             ;
++-----------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                               ;
++-----------------+------------+-------+-------+------------+-----------------+
+; Data Port       ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------------+------------+-------+-------+------------+-----------------+
+; saldo_tens[*]   ; clk        ; 4.209 ; 4.245 ; Rise       ; clk             ;
+;  saldo_tens[0]  ; clk        ; 4.441 ; 4.429 ; Rise       ; clk             ;
+;  saldo_tens[1]  ; clk        ; 4.318 ; 4.358 ; Rise       ; clk             ;
+;  saldo_tens[2]  ; clk        ; 4.401 ; 4.462 ; Rise       ; clk             ;
+;  saldo_tens[3]  ; clk        ; 4.209 ; 4.245 ; Rise       ; clk             ;
+; saldo_units[*]  ; clk        ; 3.205 ; 3.260 ; Rise       ; clk             ;
+;  saldo_units[0] ; clk        ; 3.205 ; 3.260 ; Rise       ; clk             ;
+;  saldo_units[1] ; clk        ; 4.557 ; 4.743 ; Rise       ; clk             ;
+;  saldo_units[2] ; clk        ; 3.789 ; 3.882 ; Rise       ; clk             ;
+;  saldo_units[3] ; clk        ; 4.084 ; 4.177 ; Rise       ; clk             ;
++-----------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Propagation Delay                                                 ;
++--------------+----------------+--------+--------+--------+--------+
+; Input Port   ; Output Port    ; RR     ; RF     ; FR     ; FF     ;
++--------------+----------------+--------+--------+--------+--------+
+; cambio_in[0] ; saldo_units[0] ; 7.424  ;        ;        ; 7.899  ;
+; cambio_in[1] ; saldo_tens[0]  ; 9.907  ;        ;        ; 10.355 ;
+; cambio_in[1] ; saldo_units[0] ; 9.952  ; 9.966  ; 10.285 ; 10.271 ;
+; cambio_in[1] ; saldo_units[1] ; 10.565 ; 10.609 ; 10.878 ; 10.931 ;
+; cambio_in[1] ; saldo_units[2] ; 9.257  ; 9.180  ; 9.569  ; 9.501  ;
+; cambio_in[1] ; saldo_units[3] ; 9.317  ; 9.240  ; 9.659  ; 9.637  ;
+; cambio_in[2] ; saldo_tens[0]  ; 12.067 ; 12.647 ; 12.902 ; 12.608 ;
+; cambio_in[2] ; saldo_tens[1]  ; 11.389 ; 11.301 ; 11.612 ; 11.533 ;
+; cambio_in[2] ; saldo_tens[2]  ; 11.407 ; 11.321 ; 11.628 ; 11.551 ;
+; cambio_in[2] ; saldo_tens[3]  ; 11.405 ; 11.318 ; 11.631 ; 11.553 ;
+; cambio_in[2] ; saldo_units[0] ; 12.589 ; 12.575 ; 13.222 ; 13.236 ;
+; cambio_in[2] ; saldo_units[1] ; 13.182 ; 13.235 ; 13.835 ; 13.879 ;
+; cambio_in[2] ; saldo_units[2] ; 11.873 ; 11.805 ; 12.527 ; 12.450 ;
+; cambio_in[2] ; saldo_units[3] ; 11.963 ; 11.941 ; 12.587 ; 12.510 ;
+; cambio_in[3] ; saldo_tens[0]  ; 14.558 ; 14.380 ; 14.612 ; 15.192 ;
+; cambio_in[3] ; saldo_tens[1]  ; 13.268 ; 13.189 ; 13.934 ; 13.846 ;
+; cambio_in[3] ; saldo_tens[2]  ; 13.284 ; 13.207 ; 13.952 ; 13.866 ;
+; cambio_in[3] ; saldo_tens[3]  ; 13.287 ; 13.209 ; 13.950 ; 13.863 ;
+; cambio_in[3] ; saldo_units[0] ; 14.872 ; 14.886 ; 14.980 ; 14.966 ;
+; cambio_in[3] ; saldo_units[1] ; 15.485 ; 15.529 ; 15.573 ; 15.626 ;
+; cambio_in[3] ; saldo_units[2] ; 14.177 ; 14.100 ; 14.264 ; 14.196 ;
+; cambio_in[3] ; saldo_units[3] ; 14.237 ; 14.160 ; 14.354 ; 14.332 ;
+; cambio_in[4] ; saldo_tens[0]  ; 15.606 ; 15.816 ; 16.055 ; 16.228 ;
+; cambio_in[4] ; saldo_tens[1]  ; 14.558 ; 14.470 ; 14.970 ; 14.882 ;
+; cambio_in[4] ; saldo_tens[2]  ; 14.576 ; 14.490 ; 14.988 ; 14.902 ;
+; cambio_in[4] ; saldo_tens[3]  ; 14.574 ; 14.487 ; 14.986 ; 14.899 ;
+; cambio_in[4] ; saldo_units[0] ; 16.327 ; 16.341 ; 16.811 ; 16.825 ;
+; cambio_in[4] ; saldo_units[1] ; 16.940 ; 16.984 ; 17.424 ; 17.468 ;
+; cambio_in[4] ; saldo_units[2] ; 15.632 ; 15.555 ; 16.116 ; 16.039 ;
+; cambio_in[4] ; saldo_units[3] ; 15.692 ; 15.615 ; 16.176 ; 16.099 ;
+; cambio_in[5] ; saldo_tens[0]  ; 17.481 ; 17.654 ; 17.836 ; 18.009 ;
+; cambio_in[5] ; saldo_tens[1]  ; 16.396 ; 16.308 ; 16.751 ; 16.663 ;
+; cambio_in[5] ; saldo_tens[2]  ; 16.414 ; 16.328 ; 16.769 ; 16.683 ;
+; cambio_in[5] ; saldo_tens[3]  ; 16.412 ; 16.325 ; 16.767 ; 16.680 ;
+; cambio_in[5] ; saldo_units[0] ; 18.460 ; 18.474 ; 18.607 ; 18.621 ;
+; cambio_in[5] ; saldo_units[1] ; 19.073 ; 19.117 ; 19.220 ; 19.264 ;
+; cambio_in[5] ; saldo_units[2] ; 17.765 ; 17.688 ; 17.912 ; 17.835 ;
+; cambio_in[5] ; saldo_units[3] ; 17.825 ; 17.748 ; 17.972 ; 17.895 ;
+; cambio_in[6] ; saldo_tens[0]  ; 17.318 ; 17.491 ; 17.648 ; 17.821 ;
+; cambio_in[6] ; saldo_tens[1]  ; 16.233 ; 16.145 ; 16.563 ; 16.475 ;
+; cambio_in[6] ; saldo_tens[2]  ; 16.251 ; 16.165 ; 16.581 ; 16.495 ;
+; cambio_in[6] ; saldo_tens[3]  ; 16.249 ; 16.162 ; 16.579 ; 16.492 ;
+; cambio_in[6] ; saldo_units[0] ; 18.297 ; 18.311 ; 18.419 ; 18.433 ;
+; cambio_in[6] ; saldo_units[1] ; 18.910 ; 18.954 ; 19.032 ; 19.076 ;
+; cambio_in[6] ; saldo_units[2] ; 17.602 ; 17.525 ; 17.724 ; 17.647 ;
+; cambio_in[6] ; saldo_units[3] ; 17.662 ; 17.585 ; 17.784 ; 17.707 ;
+; cambio_in[7] ; saldo_tens[0]  ; 17.635 ; 17.808 ; 18.019 ; 18.192 ;
+; cambio_in[7] ; saldo_tens[1]  ; 16.550 ; 16.462 ; 16.934 ; 16.846 ;
+; cambio_in[7] ; saldo_tens[2]  ; 16.568 ; 16.482 ; 16.952 ; 16.866 ;
+; cambio_in[7] ; saldo_tens[3]  ; 16.566 ; 16.479 ; 16.950 ; 16.863 ;
+; cambio_in[7] ; saldo_units[0] ; 18.614 ; 18.628 ; 18.790 ; 18.804 ;
+; cambio_in[7] ; saldo_units[1] ; 19.227 ; 19.271 ; 19.403 ; 19.447 ;
+; cambio_in[7] ; saldo_units[2] ; 17.919 ; 17.842 ; 18.095 ; 18.018 ;
+; cambio_in[7] ; saldo_units[3] ; 17.979 ; 17.902 ; 18.155 ; 18.078 ;
+; saldo_in[0]  ; saldo_units[0] ; 7.236  ;        ;        ; 7.742  ;
+; saldo_in[1]  ; saldo_tens[0]  ; 10.005 ;        ;        ; 10.439 ;
+; saldo_in[1]  ; saldo_units[0] ; 10.050 ; 10.064 ; 10.369 ; 10.355 ;
+; saldo_in[1]  ; saldo_units[1] ; 10.663 ; 10.707 ; 10.962 ; 11.015 ;
+; saldo_in[1]  ; saldo_units[2] ; 9.355  ; 9.278  ; 9.653  ; 9.585  ;
+; saldo_in[1]  ; saldo_units[3] ; 9.415  ; 9.338  ; 9.743  ; 9.721  ;
+; saldo_in[2]  ; saldo_tens[0]  ; 11.944 ; 12.524 ; 12.755 ; 12.461 ;
+; saldo_in[2]  ; saldo_tens[1]  ; 11.266 ; 11.178 ; 11.465 ; 11.386 ;
+; saldo_in[2]  ; saldo_tens[2]  ; 11.284 ; 11.198 ; 11.481 ; 11.404 ;
+; saldo_in[2]  ; saldo_tens[3]  ; 11.282 ; 11.195 ; 11.484 ; 11.406 ;
+; saldo_in[2]  ; saldo_units[0] ; 12.466 ; 12.452 ; 13.075 ; 13.089 ;
+; saldo_in[2]  ; saldo_units[1] ; 13.059 ; 13.112 ; 13.688 ; 13.732 ;
+; saldo_in[2]  ; saldo_units[2] ; 11.750 ; 11.682 ; 12.380 ; 12.303 ;
+; saldo_in[2]  ; saldo_units[3] ; 11.840 ; 11.818 ; 12.440 ; 12.363 ;
+; saldo_in[3]  ; saldo_tens[0]  ; 14.272 ; 14.094 ; 14.292 ; 14.872 ;
+; saldo_in[3]  ; saldo_tens[1]  ; 12.982 ; 12.903 ; 13.614 ; 13.526 ;
+; saldo_in[3]  ; saldo_tens[2]  ; 12.998 ; 12.921 ; 13.632 ; 13.546 ;
+; saldo_in[3]  ; saldo_tens[3]  ; 13.001 ; 12.923 ; 13.630 ; 13.543 ;
+; saldo_in[3]  ; saldo_units[0] ; 14.586 ; 14.600 ; 14.660 ; 14.646 ;
+; saldo_in[3]  ; saldo_units[1] ; 15.199 ; 15.243 ; 15.253 ; 15.306 ;
+; saldo_in[3]  ; saldo_units[2] ; 13.891 ; 13.814 ; 13.944 ; 13.876 ;
+; saldo_in[3]  ; saldo_units[3] ; 13.951 ; 13.874 ; 14.034 ; 14.012 ;
+; saldo_in[4]  ; saldo_tens[0]  ; 15.522 ; 15.732 ; 15.979 ; 16.152 ;
+; saldo_in[4]  ; saldo_tens[1]  ; 14.474 ; 14.386 ; 14.894 ; 14.806 ;
+; saldo_in[4]  ; saldo_tens[2]  ; 14.492 ; 14.406 ; 14.912 ; 14.826 ;
+; saldo_in[4]  ; saldo_tens[3]  ; 14.490 ; 14.403 ; 14.910 ; 14.823 ;
+; saldo_in[4]  ; saldo_units[0] ; 16.243 ; 16.257 ; 16.735 ; 16.749 ;
+; saldo_in[4]  ; saldo_units[1] ; 16.856 ; 16.900 ; 17.348 ; 17.392 ;
+; saldo_in[4]  ; saldo_units[2] ; 15.548 ; 15.471 ; 16.040 ; 15.963 ;
+; saldo_in[4]  ; saldo_units[3] ; 15.608 ; 15.531 ; 16.100 ; 16.023 ;
+; saldo_in[5]  ; saldo_tens[0]  ; 17.809 ; 17.982 ; 18.195 ; 18.368 ;
+; saldo_in[5]  ; saldo_tens[1]  ; 16.724 ; 16.636 ; 17.110 ; 17.022 ;
+; saldo_in[5]  ; saldo_tens[2]  ; 16.742 ; 16.656 ; 17.128 ; 17.042 ;
+; saldo_in[5]  ; saldo_tens[3]  ; 16.740 ; 16.653 ; 17.126 ; 17.039 ;
+; saldo_in[5]  ; saldo_units[0] ; 18.788 ; 18.802 ; 18.966 ; 18.980 ;
+; saldo_in[5]  ; saldo_units[1] ; 19.401 ; 19.445 ; 19.579 ; 19.623 ;
+; saldo_in[5]  ; saldo_units[2] ; 18.093 ; 18.016 ; 18.271 ; 18.194 ;
+; saldo_in[5]  ; saldo_units[3] ; 18.153 ; 18.076 ; 18.331 ; 18.254 ;
+; saldo_in[6]  ; saldo_tens[0]  ; 17.625 ; 17.798 ; 18.005 ; 18.178 ;
+; saldo_in[6]  ; saldo_tens[1]  ; 16.540 ; 16.452 ; 16.920 ; 16.832 ;
+; saldo_in[6]  ; saldo_tens[2]  ; 16.558 ; 16.472 ; 16.938 ; 16.852 ;
+; saldo_in[6]  ; saldo_tens[3]  ; 16.556 ; 16.469 ; 16.936 ; 16.849 ;
+; saldo_in[6]  ; saldo_units[0] ; 18.604 ; 18.618 ; 18.776 ; 18.790 ;
+; saldo_in[6]  ; saldo_units[1] ; 19.217 ; 19.261 ; 19.389 ; 19.433 ;
+; saldo_in[6]  ; saldo_units[2] ; 17.909 ; 17.832 ; 18.081 ; 18.004 ;
+; saldo_in[6]  ; saldo_units[3] ; 17.969 ; 17.892 ; 18.141 ; 18.064 ;
+; saldo_in[7]  ; saldo_tens[0]  ; 17.904 ; 18.077 ; 18.331 ; 18.504 ;
+; saldo_in[7]  ; saldo_tens[1]  ; 16.819 ; 16.731 ; 17.246 ; 17.158 ;
+; saldo_in[7]  ; saldo_tens[2]  ; 16.837 ; 16.751 ; 17.264 ; 17.178 ;
+; saldo_in[7]  ; saldo_tens[3]  ; 16.835 ; 16.748 ; 17.262 ; 17.175 ;
+; saldo_in[7]  ; saldo_units[0] ; 18.883 ; 18.897 ; 19.102 ; 19.116 ;
+; saldo_in[7]  ; saldo_units[1] ; 19.496 ; 19.540 ; 19.715 ; 19.759 ;
+; saldo_in[7]  ; saldo_units[2] ; 18.188 ; 18.111 ; 18.407 ; 18.330 ;
+; saldo_in[7]  ; saldo_units[3] ; 18.248 ; 18.171 ; 18.467 ; 18.390 ;
++--------------+----------------+--------+--------+--------+--------+
+
+
++---------------------------------------------------------------+
+; Minimum Propagation Delay                                     ;
++--------------+----------------+-------+-------+-------+-------+
+; Input Port   ; Output Port    ; RR    ; RF    ; FR    ; FF    ;
++--------------+----------------+-------+-------+-------+-------+
+; cambio_in[0] ; saldo_units[0] ; 4.040 ;       ;       ; 4.656 ;
+; cambio_in[1] ; saldo_tens[0]  ; 5.038 ;       ;       ; 5.660 ;
+; cambio_in[1] ; saldo_units[0] ; 5.234 ; 5.212 ; 5.775 ; 5.812 ;
+; cambio_in[1] ; saldo_units[1] ; 5.139 ; 5.587 ; 6.083 ; 5.885 ;
+; cambio_in[1] ; saldo_units[2] ; 4.649 ; 4.684 ; 5.263 ; 5.313 ;
+; cambio_in[1] ; saldo_units[3] ; 4.708 ; 4.759 ; 5.382 ; 5.418 ;
+; cambio_in[2] ; saldo_tens[0]  ; 5.334 ; 5.792 ; 6.372 ; 5.971 ;
+; cambio_in[2] ; saldo_tens[1]  ; 5.174 ; 5.409 ; 5.993 ; 5.800 ;
+; cambio_in[2] ; saldo_tens[2]  ; 5.647 ; 5.679 ; 6.220 ; 6.267 ;
+; cambio_in[2] ; saldo_tens[3]  ; 5.654 ; 5.711 ; 6.287 ; 6.329 ;
+; cambio_in[2] ; saldo_units[0] ; 5.446 ; 5.424 ; 5.995 ; 6.032 ;
+; cambio_in[2] ; saldo_units[1] ; 5.933 ; 6.040 ; 6.535 ; 6.649 ;
+; cambio_in[2] ; saldo_units[2] ; 4.443 ; 4.759 ; 5.372 ; 5.105 ;
+; cambio_in[2] ; saldo_units[3] ; 4.920 ; 4.971 ; 5.602 ; 5.638 ;
+; cambio_in[3] ; saldo_tens[0]  ; 5.636 ; 5.729 ; 6.327 ; 6.329 ;
+; cambio_in[3] ; saldo_tens[1]  ; 5.248 ; 5.483 ; 6.084 ; 5.891 ;
+; cambio_in[3] ; saldo_tens[2]  ; 5.066 ; 5.429 ; 6.010 ; 5.700 ;
+; cambio_in[3] ; saldo_tens[3]  ; 5.541 ; 5.598 ; 6.173 ; 6.215 ;
+; cambio_in[3] ; saldo_units[0] ; 5.626 ; 5.604 ; 6.228 ; 6.265 ;
+; cambio_in[3] ; saldo_units[1] ; 6.113 ; 6.220 ; 6.768 ; 6.882 ;
+; cambio_in[3] ; saldo_units[2] ; 5.126 ; 5.168 ; 5.815 ; 5.737 ;
+; cambio_in[3] ; saldo_units[3] ; 4.688 ; 4.861 ; 5.398 ; 5.393 ;
+; cambio_in[4] ; saldo_tens[0]  ; 5.277 ; 5.371 ; 5.892 ; 5.910 ;
+; cambio_in[4] ; saldo_tens[1]  ; 5.121 ; 5.246 ; 5.772 ; 5.756 ;
+; cambio_in[4] ; saldo_tens[2]  ; 5.015 ; 5.262 ; 5.787 ; 5.651 ;
+; cambio_in[4] ; saldo_tens[3]  ; 4.679 ; 4.989 ; 5.548 ; 5.291 ;
+; cambio_in[4] ; saldo_units[0] ; 5.652 ; 5.630 ; 6.240 ; 6.277 ;
+; cambio_in[4] ; saldo_units[1] ; 6.139 ; 6.246 ; 6.780 ; 6.894 ;
+; cambio_in[4] ; saldo_units[2] ; 5.187 ; 5.194 ; 5.827 ; 5.841 ;
+; cambio_in[4] ; saldo_units[3] ; 5.244 ; 5.251 ; 5.881 ; 5.895 ;
+; cambio_in[5] ; saldo_tens[0]  ; 4.891 ; 5.328 ; 5.840 ; 5.506 ;
+; cambio_in[5] ; saldo_tens[1]  ; 4.745 ; 4.980 ; 5.545 ; 5.352 ;
+; cambio_in[5] ; saldo_tens[2]  ; 4.828 ; 5.191 ; 5.735 ; 5.456 ;
+; cambio_in[5] ; saldo_tens[3]  ; 4.636 ; 4.946 ; 5.496 ; 5.239 ;
+; cambio_in[5] ; saldo_units[0] ; 4.658 ; 5.569 ; 6.195 ; 5.330 ;
+; cambio_in[5] ; saldo_units[1] ; 5.562 ; 6.010 ; 6.552 ; 6.354 ;
+; cambio_in[5] ; saldo_units[2] ; 4.960 ; 5.107 ; 5.732 ; 5.686 ;
+; cambio_in[5] ; saldo_units[3] ; 5.042 ; 5.106 ; 5.687 ; 5.780 ;
+; cambio_in[6] ; saldo_tens[0]  ; 4.791 ; 5.468 ; 6.031 ; 5.392 ;
+; cambio_in[6] ; saldo_tens[1]  ; 4.850 ; 5.085 ; 5.652 ; 5.459 ;
+; cambio_in[6] ; saldo_tens[2]  ; 4.817 ; 5.180 ; 5.737 ; 5.427 ;
+; cambio_in[6] ; saldo_tens[3]  ; 4.980 ; 5.290 ; 5.888 ; 5.631 ;
+; cambio_in[6] ; saldo_units[0] ; 4.558 ; 5.535 ; 6.130 ; 5.216 ;
+; cambio_in[6] ; saldo_units[1] ; 5.462 ; 5.910 ; 6.438 ; 6.240 ;
+; cambio_in[6] ; saldo_units[2] ; 4.860 ; 5.007 ; 5.618 ; 5.572 ;
+; cambio_in[6] ; saldo_units[3] ; 4.942 ; 5.006 ; 5.573 ; 5.666 ;
+; cambio_in[7] ; saldo_tens[0]  ; 4.948 ; 5.625 ; 6.220 ; 5.581 ;
+; cambio_in[7] ; saldo_tens[1]  ; 5.007 ; 5.242 ; 5.841 ; 5.648 ;
+; cambio_in[7] ; saldo_tens[2]  ; 4.974 ; 5.337 ; 5.926 ; 5.616 ;
+; cambio_in[7] ; saldo_tens[3]  ; 5.160 ; 5.470 ; 6.089 ; 5.839 ;
+; cambio_in[7] ; saldo_units[0] ; 4.715 ; 5.692 ; 6.319 ; 5.405 ;
+; cambio_in[7] ; saldo_units[1] ; 5.619 ; 6.067 ; 6.627 ; 6.429 ;
+; cambio_in[7] ; saldo_units[2] ; 5.017 ; 5.164 ; 5.807 ; 5.761 ;
+; cambio_in[7] ; saldo_units[3] ; 5.099 ; 5.163 ; 5.762 ; 5.855 ;
+; saldo_in[0]  ; saldo_units[0] ; 3.909 ;       ;       ; 4.506 ;
+; saldo_in[1]  ; saldo_tens[0]  ; 5.088 ;       ;       ; 5.723 ;
+; saldo_in[1]  ; saldo_units[0] ; 5.284 ; 5.262 ; 5.838 ; 5.875 ;
+; saldo_in[1]  ; saldo_units[1] ; 5.189 ; 5.637 ; 6.146 ; 5.948 ;
+; saldo_in[1]  ; saldo_units[2] ; 4.699 ; 4.734 ; 5.326 ; 5.376 ;
+; saldo_in[1]  ; saldo_units[3] ; 4.758 ; 4.809 ; 5.445 ; 5.481 ;
+; saldo_in[2]  ; saldo_tens[0]  ; 5.263 ; 5.721 ; 6.297 ; 5.896 ;
+; saldo_in[2]  ; saldo_tens[1]  ; 5.103 ; 5.338 ; 5.918 ; 5.725 ;
+; saldo_in[2]  ; saldo_tens[2]  ; 5.576 ; 5.608 ; 6.145 ; 6.192 ;
+; saldo_in[2]  ; saldo_tens[3]  ; 5.583 ; 5.640 ; 6.212 ; 6.254 ;
+; saldo_in[2]  ; saldo_units[0] ; 5.375 ; 5.353 ; 5.920 ; 5.957 ;
+; saldo_in[2]  ; saldo_units[1] ; 5.862 ; 5.969 ; 6.460 ; 6.574 ;
+; saldo_in[2]  ; saldo_units[2] ; 4.372 ; 4.688 ; 5.297 ; 5.030 ;
+; saldo_in[2]  ; saldo_units[3] ; 4.849 ; 4.900 ; 5.527 ; 5.563 ;
+; saldo_in[3]  ; saldo_tens[0]  ; 5.497 ; 5.590 ; 6.180 ; 6.182 ;
+; saldo_in[3]  ; saldo_tens[1]  ; 5.109 ; 5.344 ; 5.937 ; 5.744 ;
+; saldo_in[3]  ; saldo_tens[2]  ; 4.927 ; 5.290 ; 5.863 ; 5.553 ;
+; saldo_in[3]  ; saldo_tens[3]  ; 5.402 ; 5.459 ; 6.026 ; 6.068 ;
+; saldo_in[3]  ; saldo_units[0] ; 5.487 ; 5.465 ; 6.081 ; 6.118 ;
+; saldo_in[3]  ; saldo_units[1] ; 5.974 ; 6.081 ; 6.621 ; 6.735 ;
+; saldo_in[3]  ; saldo_units[2] ; 4.987 ; 5.029 ; 5.668 ; 5.590 ;
+; saldo_in[3]  ; saldo_units[3] ; 4.549 ; 4.722 ; 5.251 ; 5.246 ;
+; saldo_in[4]  ; saldo_tens[0]  ; 5.224 ; 5.318 ; 5.843 ; 5.861 ;
+; saldo_in[4]  ; saldo_tens[1]  ; 5.068 ; 5.193 ; 5.723 ; 5.707 ;
+; saldo_in[4]  ; saldo_tens[2]  ; 4.962 ; 5.209 ; 5.738 ; 5.602 ;
+; saldo_in[4]  ; saldo_tens[3]  ; 4.626 ; 4.936 ; 5.499 ; 5.242 ;
+; saldo_in[4]  ; saldo_units[0] ; 5.599 ; 5.577 ; 6.191 ; 6.228 ;
+; saldo_in[4]  ; saldo_units[1] ; 6.086 ; 6.193 ; 6.731 ; 6.845 ;
+; saldo_in[4]  ; saldo_units[2] ; 5.134 ; 5.141 ; 5.778 ; 5.792 ;
+; saldo_in[4]  ; saldo_units[3] ; 5.191 ; 5.198 ; 5.832 ; 5.846 ;
+; saldo_in[5]  ; saldo_tens[0]  ; 4.975 ; 5.374 ; 5.872 ; 5.579 ;
+; saldo_in[5]  ; saldo_tens[1]  ; 4.791 ; 5.026 ; 5.577 ; 5.384 ;
+; saldo_in[5]  ; saldo_tens[2]  ; 4.874 ; 5.237 ; 5.767 ; 5.488 ;
+; saldo_in[5]  ; saldo_tens[3]  ; 4.682 ; 4.992 ; 5.528 ; 5.271 ;
+; saldo_in[5]  ; saldo_units[0] ; 4.810 ; 5.481 ; 6.063 ; 5.479 ;
+; saldo_in[5]  ; saldo_units[1] ; 5.408 ; 5.856 ; 6.371 ; 6.173 ;
+; saldo_in[5]  ; saldo_units[2] ; 4.806 ; 4.953 ; 5.551 ; 5.504 ;
+; saldo_in[5]  ; saldo_units[3] ; 4.914 ; 4.978 ; 5.537 ; 5.630 ;
+; saldo_in[6]  ; saldo_tens[0]  ; 4.872 ; 5.318 ; 5.845 ; 5.478 ;
+; saldo_in[6]  ; saldo_tens[1]  ; 5.043 ; 5.193 ; 5.725 ; 5.661 ;
+; saldo_in[6]  ; saldo_tens[2]  ; 5.019 ; 5.209 ; 5.740 ; 5.653 ;
+; saldo_in[6]  ; saldo_tens[3]  ; 4.626 ; 4.936 ; 5.501 ; 5.244 ;
+; saldo_in[6]  ; saldo_units[0] ; 4.707 ; 5.328 ; 5.939 ; 5.378 ;
+; saldo_in[6]  ; saldo_units[1] ; 5.305 ; 5.753 ; 6.270 ; 6.072 ;
+; saldo_in[6]  ; saldo_units[2] ; 4.703 ; 4.850 ; 5.450 ; 5.403 ;
+; saldo_in[6]  ; saldo_units[3] ; 4.811 ; 4.875 ; 5.436 ; 5.529 ;
+; saldo_in[7]  ; saldo_tens[0]  ; 5.015 ; 5.489 ; 6.024 ; 5.625 ;
+; saldo_in[7]  ; saldo_tens[1]  ; 5.186 ; 5.364 ; 5.904 ; 5.808 ;
+; saldo_in[7]  ; saldo_tens[2]  ; 5.164 ; 5.380 ; 5.919 ; 5.800 ;
+; saldo_in[7]  ; saldo_tens[3]  ; 4.797 ; 5.107 ; 5.680 ; 5.423 ;
+; saldo_in[7]  ; saldo_units[0] ; 4.850 ; 5.499 ; 6.109 ; 5.525 ;
+; saldo_in[7]  ; saldo_units[1] ; 5.448 ; 5.896 ; 6.417 ; 6.219 ;
+; saldo_in[7]  ; saldo_units[2] ; 4.846 ; 4.993 ; 5.597 ; 5.550 ;
+; saldo_in[7]  ; saldo_units[3] ; 4.954 ; 5.018 ; 5.583 ; 5.676 ;
++--------------+----------------+-------+-------+-------+-------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                                     ;
++----------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin            ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++----------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; saldo_units[0] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; saldo_units[1] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; saldo_units[2] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; saldo_units[3] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; saldo_tens[0]  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; saldo_tens[1]  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; saldo_tens[2]  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; saldo_tens[3]  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_DCLK~  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_nCEO~  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
++----------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++----------------------------------------------------------------------------+
+; Input Transition Times                                                     ;
++-------------------------+--------------+-----------------+-----------------+
+; Pin                     ; I/O Standard ; 10-90 Rise Time ; 90-10 Fall Time ;
++-------------------------+--------------+-----------------+-----------------+
+; cambio_in[7]            ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; cambio_in[5]            ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; cambio_in[6]            ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; saldo_in[7]             ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; saldo_in[5]             ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; saldo_in[6]             ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; cambio_in[0]            ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; saldo_in[0]             ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; cambio_in[4]            ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; saldo_in[4]             ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; cambio_in[3]            ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; saldo_in[3]             ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; cambio_in[2]            ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; saldo_in[2]             ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; cambio_in[1]            ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; saldo_in[1]             ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; show_cambio             ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; clk                     ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; reset                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_ASDO_DATA1~     ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_FLASH_nCE_nCSO~ ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_DATA0~          ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
++-------------------------+--------------+-----------------+-----------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Corner Signal Integrity Metrics                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ;
++----------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin            ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++----------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; saldo_units[0] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 7.25e-07 V                   ; 2.35 V              ; -0.0111 V           ; 0.113 V                              ; 0.035 V                              ; 7.76e-10 s                  ; 8.04e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 7.25e-07 V                  ; 2.35 V             ; -0.0111 V          ; 0.113 V                             ; 0.035 V                             ; 7.76e-10 s                 ; 8.04e-10 s                 ; Yes                       ; Yes                       ;
+; saldo_units[1] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.08e-06 V                   ; 2.33 V              ; -0.00341 V          ; 0.17 V                               ; 0.084 V                              ; 3.33e-09 s                  ; 3.24e-09 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.08e-06 V                  ; 2.33 V             ; -0.00341 V         ; 0.17 V                              ; 0.084 V                             ; 3.33e-09 s                 ; 3.24e-09 s                 ; Yes                       ; Yes                       ;
+; saldo_units[2] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.08e-06 V                   ; 2.36 V              ; -0.0113 V           ; 0.122 V                              ; 0.022 V                              ; 4.5e-10 s                   ; 4.45e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.08e-06 V                  ; 2.36 V             ; -0.0113 V          ; 0.122 V                             ; 0.022 V                             ; 4.5e-10 s                  ; 4.45e-10 s                 ; Yes                       ; Yes                       ;
+; saldo_units[3] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.08e-06 V                   ; 2.36 V              ; -0.0113 V           ; 0.122 V                              ; 0.022 V                              ; 4.5e-10 s                   ; 4.45e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.08e-06 V                  ; 2.36 V             ; -0.0113 V          ; 0.122 V                             ; 0.022 V                             ; 4.5e-10 s                  ; 4.45e-10 s                 ; Yes                       ; Yes                       ;
+; saldo_tens[0]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.08e-06 V                   ; 2.36 V              ; -0.0113 V           ; 0.122 V                              ; 0.022 V                              ; 4.5e-10 s                   ; 4.45e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.08e-06 V                  ; 2.36 V             ; -0.0113 V          ; 0.122 V                             ; 0.022 V                             ; 4.5e-10 s                  ; 4.45e-10 s                 ; Yes                       ; Yes                       ;
+; saldo_tens[1]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.08e-06 V                   ; 2.36 V              ; -0.0113 V           ; 0.122 V                              ; 0.022 V                              ; 4.5e-10 s                   ; 4.45e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.08e-06 V                  ; 2.36 V             ; -0.0113 V          ; 0.122 V                             ; 0.022 V                             ; 4.5e-10 s                  ; 4.45e-10 s                 ; Yes                       ; Yes                       ;
+; saldo_tens[2]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.08e-06 V                   ; 2.36 V              ; -0.0113 V           ; 0.122 V                              ; 0.022 V                              ; 4.5e-10 s                   ; 4.45e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.08e-06 V                  ; 2.36 V             ; -0.0113 V          ; 0.122 V                             ; 0.022 V                             ; 4.5e-10 s                  ; 4.45e-10 s                 ; Yes                       ; Yes                       ;
+; saldo_tens[3]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.08e-06 V                   ; 2.36 V              ; -0.0113 V           ; 0.122 V                              ; 0.022 V                              ; 4.5e-10 s                   ; 4.45e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.08e-06 V                  ; 2.36 V             ; -0.0113 V          ; 0.122 V                             ; 0.022 V                             ; 4.5e-10 s                  ; 4.45e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_DCLK~  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.68e-07 V                   ; 2.35 V              ; -0.0132 V           ; 0.2 V                                ; 0.027 V                              ; 5.26e-10 s                  ; 4.81e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 5.68e-07 V                  ; 2.35 V             ; -0.0132 V          ; 0.2 V                               ; 0.027 V                             ; 5.26e-10 s                 ; 4.81e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_nCEO~  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 9.36e-07 V                   ; 2.35 V              ; -0.00444 V          ; 0.18 V                               ; 0.019 V                              ; 7.23e-10 s                  ; 9.82e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 9.36e-07 V                  ; 2.35 V             ; -0.00444 V         ; 0.18 V                              ; 0.019 V                             ; 7.23e-10 s                 ; 9.82e-10 s                 ; Yes                       ; Yes                       ;
++----------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Corner Signal Integrity Metrics                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ;
++----------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin            ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++----------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; saldo_units[0] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.78e-08 V                   ; 2.71 V              ; -0.0349 V           ; 0.253 V                              ; 0.069 V                              ; 4.96e-10 s                  ; 5.19e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 2.78e-08 V                  ; 2.71 V             ; -0.0349 V          ; 0.253 V                             ; 0.069 V                             ; 4.96e-10 s                 ; 5.19e-10 s                 ; No                        ; Yes                       ;
+; saldo_units[1] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.11e-08 V                   ; 2.64 V              ; -0.011 V            ; 0.212 V                              ; 0.198 V                              ; 2.38e-09 s                  ; 2.29e-09 s                  ; No                         ; Yes                        ; 2.62 V                      ; 4.11e-08 V                  ; 2.64 V             ; -0.011 V           ; 0.212 V                             ; 0.198 V                             ; 2.38e-09 s                 ; 2.29e-09 s                 ; No                        ; Yes                       ;
+; saldo_units[2] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.11e-08 V                   ; 2.73 V              ; -0.0566 V           ; 0.191 V                              ; 0.12 V                               ; 2.69e-10 s                  ; 2.76e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.11e-08 V                  ; 2.73 V             ; -0.0566 V          ; 0.191 V                             ; 0.12 V                              ; 2.69e-10 s                 ; 2.76e-10 s                 ; Yes                       ; Yes                       ;
+; saldo_units[3] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.11e-08 V                   ; 2.73 V              ; -0.0566 V           ; 0.191 V                              ; 0.12 V                               ; 2.69e-10 s                  ; 2.76e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.11e-08 V                  ; 2.73 V             ; -0.0566 V          ; 0.191 V                             ; 0.12 V                              ; 2.69e-10 s                 ; 2.76e-10 s                 ; Yes                       ; Yes                       ;
+; saldo_tens[0]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.11e-08 V                   ; 2.73 V              ; -0.0566 V           ; 0.191 V                              ; 0.12 V                               ; 2.69e-10 s                  ; 2.76e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.11e-08 V                  ; 2.73 V             ; -0.0566 V          ; 0.191 V                             ; 0.12 V                              ; 2.69e-10 s                 ; 2.76e-10 s                 ; Yes                       ; Yes                       ;
+; saldo_tens[1]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.11e-08 V                   ; 2.73 V              ; -0.0566 V           ; 0.191 V                              ; 0.12 V                               ; 2.69e-10 s                  ; 2.76e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.11e-08 V                  ; 2.73 V             ; -0.0566 V          ; 0.191 V                             ; 0.12 V                              ; 2.69e-10 s                 ; 2.76e-10 s                 ; Yes                       ; Yes                       ;
+; saldo_tens[2]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.11e-08 V                   ; 2.73 V              ; -0.0566 V           ; 0.191 V                              ; 0.12 V                               ; 2.69e-10 s                  ; 2.76e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.11e-08 V                  ; 2.73 V             ; -0.0566 V          ; 0.191 V                             ; 0.12 V                              ; 2.69e-10 s                 ; 2.76e-10 s                 ; Yes                       ; Yes                       ;
+; saldo_tens[3]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.11e-08 V                   ; 2.73 V              ; -0.0566 V           ; 0.191 V                              ; 0.12 V                               ; 2.69e-10 s                  ; 2.76e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.11e-08 V                  ; 2.73 V             ; -0.0566 V          ; 0.191 V                             ; 0.12 V                              ; 2.69e-10 s                 ; 2.76e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_DCLK~  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.22e-08 V                   ; 2.72 V              ; -0.0747 V           ; 0.28 V                               ; 0.169 V                              ; 3.1e-10 s                   ; 3.01e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 2.22e-08 V                  ; 2.72 V             ; -0.0747 V          ; 0.28 V                              ; 0.169 V                             ; 3.1e-10 s                  ; 3.01e-10 s                 ; No                        ; Yes                       ;
+; ~ALTERA_nCEO~  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 3.53e-08 V                   ; 2.7 V               ; -0.0212 V           ; 0.204 V                              ; 0.049 V                              ; 4.85e-10 s                  ; 6.73e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 3.53e-08 V                  ; 2.7 V              ; -0.0212 V          ; 0.204 V                             ; 0.049 V                             ; 4.85e-10 s                 ; 6.73e-10 s                 ; No                        ; Yes                       ;
++----------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 1        ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 1        ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 18    ; 18   ;
+; Unconstrained Input Port Paths  ; 110   ; 110  ;
+; Unconstrained Output Ports      ; 8     ; 8    ;
+; Unconstrained Output Port Paths ; 116   ; 116  ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
+    Info: Processing started: Tue Sep 30 15:22:43 2025
+Info: Command: quartus_sta saldo_handler -c saldo_handler
+Info: qsta_default_script.tcl version: #1
+Info (11104): Parallel Compilation has detected 12 hyper-threaded processors. However, the extra hyper-threaded processors will not be used by default. Parallel Compilation will use 8 of the 8 physical processors detected instead.
+Info (21077): Core supply voltage is 1.2V
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'saldo_handler.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name clk clk
+Info (332143): No user constrained clock uncertainty found in the design. Calling "derive_clock_uncertainty"
+Info (332154): The derive_clock_uncertainty command did not apply clock uncertainty to any clock-to-clock transfers.
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1200mV 85C Model
+Info (332146): Worst-case setup slack is 0.340
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.340               0.000 clk 
+Info (332146): Worst-case hold slack is 0.382
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.382               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -3.000              -4.000 clk 
+Info: Analyzing Slow 1200mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332154): The derive_clock_uncertainty command did not apply clock uncertainty to any clock-to-clock transfers.
+Info (332146): Worst-case setup slack is 0.419
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.419               0.000 clk 
+Info (332146): Worst-case hold slack is 0.333
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.333               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -3.000              -4.000 clk 
+Info: Analyzing Fast 1200mV 0C Model
+Info (332154): The derive_clock_uncertainty command did not apply clock uncertainty to any clock-to-clock transfers.
+Info (332146): Worst-case setup slack is 0.635
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.635               0.000 clk 
+Info (332146): Worst-case hold slack is 0.201
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.201               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -3.000              -4.086 clk 
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 4738 megabytes
+    Info: Processing ended: Tue Sep 30 15:22:44 2025
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+

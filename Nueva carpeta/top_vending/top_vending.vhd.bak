@@ -1,0 +1,104 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity top_vending is
+    port (
+        CLOCK_50  : in  std_logic;
+        SW        : in  std_logic_vector(9 downto 0);
+        KEY       : in  std_logic_vector(2 downto 0);
+        HEX0,HEX1,HEX2,HEX3 : out std_logic_vector(6 downto 0);
+        LEDG      : out std_logic_vector(9 downto 0)
+    );
+end entity;
+
+architecture rtl of top_vending is
+    signal saldo_bin, cambio_bin, precio_bin : unsigned(7 downto 0);
+    signal prod_bin   : unsigned(3 downto 0);
+    signal stock_bin  : unsigned(3 downto 0);
+
+    signal saldo_units, saldo_tens : unsigned(3 downto 0);
+    signal prod_units, prod_tens   : unsigned(3 downto 0);
+
+    signal coin5_pulse, coin10_pulse, change_pulse : std_logic;
+    signal key_sync, key_prev : std_logic_vector(2 downto 0) := (others => '1');
+begin
+    -- sincronizador de botones
+    process(CLOCK_50, SW(9))
+    begin
+        if SW(9)='1' then
+            key_prev <= (others=>'1');
+            key_sync <= (others=>'1');
+        elsif rising_edge(CLOCK_50) then
+            key_prev <= key_sync;
+            key_sync <= KEY;
+        end if;
+    end process;
+
+    coin5_pulse  <= '1' when (key_prev(0)='1' and key_sync(0)='0') else '0';
+    coin10_pulse <= '1' when (key_prev(1)='1' and key_sync(1)='0') else '0';
+    change_pulse <= '1' when (key_prev(2)='1' and key_sync(2)='0') else '0';
+
+    -- contador de monedas
+    coins: entity work.coin_counter
+        port map(
+            clk => CLOCK_50,
+            reset => SW(9),
+            coin5 => coin5_pulse,
+            coin10 => coin10_pulse,
+            saldo_out => saldo_bin
+        );
+
+    -- selector de producto
+    selector: entity work.product_selector
+        port map(
+            sw => SW(3 downto 0),
+            precio_out => precio_bin,
+            prod_out => prod_bin
+        );
+
+    -- gestor de stock y cambio
+    stocker: entity work.stock_manager
+        port map(
+            clk => CLOCK_50,
+            reset => SW(9),
+            prod_sel => prod_bin,
+            saldo_in => saldo_bin,
+            precio_in => precio_bin,
+            buy_btn => change_pulse,
+            stock_out => stock_bin,
+            cambio_out => cambio_bin,
+            led_alert => LEDG(0),
+            led_disp => LEDG(1),
+            ready => LEDG(2)
+        );
+
+    -- mostrar saldo o cambio
+    saldo_sel: entity work.saldo_handler
+        port map(
+            clk => CLOCK_50,
+            reset => SW(9),
+            saldo_in => saldo_bin,
+            cambio_in => cambio_bin,
+            show_cambio => change_pulse,
+            saldo_units => saldo_units,
+            saldo_tens => saldo_tens
+        );
+
+    -- mostrar producto
+    process(prod_bin)
+        variable p : integer;
+    begin
+        p := to_integer(prod_bin);
+        prod_units <= to_unsigned(p mod 10, 4);
+        prod_tens  <= to_unsigned((p/10) mod 10, 4);
+    end process;
+
+    -- displays
+    dec0: entity work.seven_seg_decoder port map(bin_in => saldo_units, seg_out => HEX0);
+    dec1: entity work.seven_seg_decoder port map(bin_in => saldo_tens,  seg_out => HEX1);
+    dec2: entity work.seven_seg_decoder port map(bin_in => prod_units,  seg_out => HEX2);
+    dec3: entity work.seven_seg_decoder port map(bin_in => prod_tens,   seg_out => HEX3);
+
+    LEDG(9 downto 3) <= (others=>'0');
+end rtl;

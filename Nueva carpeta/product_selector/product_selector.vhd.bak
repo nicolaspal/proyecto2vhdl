@@ -1,0 +1,37 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity product_selector is
+    port(
+        sw         : in  std_logic_vector(3 downto 0);
+        precio_out : out unsigned(7 downto 0);
+        prod_out   : out unsigned(3 downto 0)
+    );
+end entity;
+
+architecture rtl of product_selector is
+begin
+    process(sw)
+    begin
+        prod_out <= unsigned(sw);
+        case sw is
+            when "0000" => precio_out <= to_unsigned(5,8);
+            when "0001" => precio_out <= to_unsigned(10,8);
+            when "0010" => precio_out <= to_unsigned(15,8);
+            when "0011" => precio_out <= to_unsigned(20,8);
+            when "0100" => precio_out <= to_unsigned(25,8);
+            when "0101" => precio_out <= to_unsigned(30,8);
+            when "0110" => precio_out <= to_unsigned(35,8);
+            when "0111" => precio_out <= to_unsigned(40,8);
+            when "1000" => precio_out <= to_unsigned(45,8);
+            when "1001" => precio_out <= to_unsigned(50,8);
+            when "1010" => precio_out <= to_unsigned(55,8);
+            when "1011" => precio_out <= to_unsigned(60,8);
+            when "1100" => precio_out <= to_unsigned(65,8);
+            when "1101" => precio_out <= to_unsigned(70,8);
+            when "1110" => precio_out <= to_unsigned(75,8);
+            when others => precio_out <= to_unsigned(80,8);
+        end case;
+    end process;
+end rtl;
